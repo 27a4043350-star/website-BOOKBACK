@@ -45,9 +45,9 @@ if (selectedBook) {
 
             <div class="col-md-5 mb-4">
 
-                <img src="${selectedBook.image}"
-                     alt="${selectedBook.name}"
-                     class="img-fluid">
+                ${selectedBook.image
+                    ? `<img src="${selectedBook.image}" alt="${selectedBook.name}" class="img-fluid">`
+                    : `<div class="book-cover-placeholder" role="img" aria-label="Chưa có ảnh bìa">BOOKBACK</div>`}
 
             </div>
 
@@ -188,8 +188,9 @@ related.forEach(function(book) {
                 <a href="book-detail.html?id=${book.id}"
                    class="related-image-wrapper">
 
-                    <img src="${book.image}"
-                         alt="${book.title}">
+                    ${book.image
+                        ? `<img src="${book.image}" alt="${book.title}">`
+                        : `<span class="book-cover-placeholder" role="img" aria-label="Chưa có ảnh bìa">BOOKBACK</span>`}
 
                 </a>
 

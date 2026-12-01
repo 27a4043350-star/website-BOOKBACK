@@ -7,8 +7,54 @@ document.addEventListener("DOMContentLoaded", () => {
   const transferPanel = form?.querySelector("[data-bank-transfer]");
   const cartApi = window.BookbackCart;
 
+  const voucherInput = summaryPanel?.querySelector("#voucher-code-input");
+  const applyVoucherBtn = summaryPanel?.querySelector("#apply-voucher-btn");
+  const voucherMsg = summaryPanel?.querySelector("[data-voucher-msg]");
+  const voucherBadge = summaryPanel?.querySelector("[data-voucher-badge]");
+  const voucherListEl = summaryPanel?.querySelector("[data-voucher-list]");
+
   const orderId = `BB-${Date.now().toString(36).toUpperCase()}`;
   let orderSubmitted = false;
+
+  const AVAILABLE_VOUCHERS = [
+    {
+      code: "TRIAN2011",
+      title: "Tri ân 20/11 - Giảm 20%",
+      desc: "Giảm 20% (tối đa 50.000đ) cho đơn từ 50.000đ",
+      type: "percent",
+      value: 20,
+      maxDiscount: 50000,
+      minOrder: 50000,
+    },
+    {
+      code: "BOOK10",
+      title: "Chào bạn mới - Giảm 10%",
+      desc: "Giảm 10% (tối đa 30.000đ) cho đơn từ 50.000đ",
+      type: "percent",
+      value: 10,
+      maxDiscount: 30000,
+      minOrder: 50000,
+    },
+    {
+      code: "SVHVNH",
+      title: "Ưu đãi sinh viên HVNH",
+      desc: "Giảm trực tiếp 15.000đ cho đơn từ 80.000đ",
+      type: "fixed",
+      value: 15000,
+      minOrder: 80000,
+    },
+    {
+      code: "FREESHIP",
+      title: "Hỗ trợ phí vận chuyển",
+      desc: "Giảm tối đa 20.000đ phí vận chuyển",
+      type: "shipping",
+      value: 20000,
+      minOrder: 0,
+    },
+  ];
+
+  // Chỉ lưu duy nhất 1 voucher đang áp dụng
+  let appliedVoucher = null;
 
   if (!form || !orderList || !summaryPanel || !button || !status || !cartApi) {
     return;
@@ -21,7 +67,188 @@ document.addEventListener("DOMContentLoaded", () => {
     total: summaryPanel.querySelector("[data-cart-total]"),
   };
 
-  // Chặn trường hợp người dùng chỉ nhập dấu cách ở các ô bắt buộc
+  function setVoucherFeedback(text = "", type = "") {
+    if (!voucherMsg) return;
+    voucherMsg.textContent = text;
+    voucherMsg.className = "voucher-msg";
+    if (type === "success") voucherMsg.classList.add("is-success");
+    if (type === "error") voucherMsg.classList.add("is-error");
+  }
+
+  function updateVoucherBadge() {
+    if (!voucherBadge) return;
+    if (appliedVoucher) {
+      voucherBadge.textContent = `Đang dùng: ${appliedVoucher.code}`;
+      voucherBadge.hidden = false;
+    } else {
+      voucherBadge.textContent = "";
+      voucherBadge.hidden = true;
+    }
+  }
+
+  function calculateVoucherDiscount(subtotal, shipping) {
+    if (!appliedVoucher || subtotal <= 0) return 0;
+    if (subtotal < appliedVoucher.minOrder) return 0;
+
+    let voucherDiscount = 0;
+    if (appliedVoucher.type === "fixed") {
+      voucherDiscount = appliedVoucher.value;
+    } else if (appliedVoucher.type === "percent") {
+      voucherDiscount = Math.round((subtotal * appliedVoucher.value) / 100);
+      if (appliedVoucher.maxDiscount) {
+        voucherDiscount = Math.min(voucherDiscount, appliedVoucher.maxDiscount);
+      }
+    } else if (appliedVoucher.type === "shipping") {
+      voucherDiscount = Math.min(shipping, appliedVoucher.value);
+    }
+
+    return Math.max(0, voucherDiscount);
+  }
+
+  function getOrderFinancials(items) {
+    const base = cartApi.calculateSummary(items);
+
+    if (
+      appliedVoucher &&
+      (base.subtotal <= 0 || base.subtotal < appliedVoucher.minOrder)
+    ) {
+      const removedCode = appliedVoucher.code;
+      const minOrderText = cartApi.formatMoney(appliedVoucher.minOrder);
+      appliedVoucher = null;
+      if (voucherInput) voucherInput.value = "";
+      updateVoucherBadge();
+      if (base.subtotal > 0) {
+        setVoucherFeedback(
+          `Đã gỡ mã ${removedCode} vì đơn chưa đạt tối thiểu ${minOrderText}.`,
+          "error",
+        );
+      } else {
+        setVoucherFeedback("");
+      }
+    }
+
+    const voucherDiscount = calculateVoucherDiscount(
+      base.subtotal,
+      base.shipping,
+    );
+    const totalDiscount = Math.min(
+      base.subtotal + base.shipping,
+      base.discount + voucherDiscount,
+    );
+    const finalTotal = Math.max(
+      0,
+      base.subtotal + base.shipping - totalDiscount,
+    );
+
+    return {
+      subtotal: base.subtotal,
+      shipping: base.shipping,
+      discount: totalDiscount,
+      voucherDiscount,
+      total: finalTotal,
+    };
+  }
+
+  function renderVouchers() {
+    if (!voucherListEl) return;
+    voucherListEl.replaceChildren();
+
+    AVAILABLE_VOUCHERS.forEach((voucher) => {
+      const isSelected = appliedVoucher?.code === voucher.code;
+
+      const card = document.createElement("div");
+      card.className = `voucher-card${isSelected ? " is-active" : ""}`;
+
+      const info = document.createElement("div");
+      info.className = "voucher-card-info";
+
+      const title = document.createElement("div");
+      title.className = "voucher-card-title";
+      title.textContent = voucher.title;
+
+      const desc = document.createElement("div");
+      desc.className = "voucher-card-desc";
+      desc.textContent = voucher.desc;
+
+      const codeTag = document.createElement("span");
+      codeTag.className = "voucher-card-code";
+      codeTag.textContent = `Mã: ${voucher.code}`;
+
+      info.append(title, desc, codeTag);
+
+      const selectBtn = document.createElement("button");
+      selectBtn.type = "button";
+      selectBtn.className = "voucher-select-btn";
+      selectBtn.textContent = isSelected ? "Bỏ chọn" : "Dùng ngay";
+      selectBtn.disabled = orderSubmitted;
+
+      selectBtn.addEventListener("click", () => {
+        if (orderSubmitted) return;
+        if (isSelected) {
+          appliedVoucher = null;
+          if (voucherInput) voucherInput.value = "";
+          updateVoucherBadge();
+          setVoucherFeedback(`Đã bỏ chọn mã ${voucher.code}.`);
+          render();
+        } else {
+          applyVoucherCode(voucher.code);
+        }
+      });
+
+      card.append(info, selectBtn);
+      voucherListEl.append(card);
+    });
+  }
+
+  function applyVoucherCode(rawCode) {
+    if (orderSubmitted) return;
+    const code = (rawCode || "").trim().toUpperCase();
+
+    if (!code) {
+      setVoucherFeedback("Vui lòng nhập hoặc chọn một mã giảm giá.", "error");
+      return;
+    }
+
+    const items = cartApi.read();
+    const { subtotal } = cartApi.calculateSummary(items);
+
+    if (!items.length || subtotal <= 0) {
+      setVoucherFeedback("Giỏ hàng đang trống, chưa thể áp dụng mã.", "error");
+      return;
+    }
+
+    const found = AVAILABLE_VOUCHERS.find((v) => v.code === code);
+    if (!found) {
+      setVoucherFeedback(`Mã "${code}" không hợp lệ hoặc đã hết hạn.`, "error");
+      return;
+    }
+
+    if (subtotal < found.minOrder) {
+      setVoucherFeedback(
+        `Mã ${found.code} chỉ áp dụng cho đơn từ ${cartApi.formatMoney(found.minOrder)}.`,
+        "error",
+      );
+      return;
+    }
+
+    appliedVoucher = found;
+    if (voucherInput) voucherInput.value = found.code;
+    updateVoucherBadge();
+    setVoucherFeedback(`Áp dụng thành công mã ${found.code}!`, "success");
+    render();
+  }
+
+  applyVoucherBtn?.addEventListener("click", () => {
+    applyVoucherCode(voucherInput?.value);
+  });
+
+  voucherInput?.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      applyVoucherCode(voucherInput.value);
+    }
+  });
+
   function validateTrimmedFields() {
     const requiredSelectors = [
       "#name",
@@ -124,8 +351,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       const itemCount = items.reduce((total, item) => total + item.quantity, 0);
-      const { subtotal, shipping, discount, total } =
-        cartApi.calculateSummary(items);
+      const { subtotal, shipping, discount, total } = getOrderFinancials(items);
       const formattedTotal = cartApi.formatMoney(total);
 
       summaryPanel.querySelector("[data-order-count]").textContent = itemCount;
@@ -142,6 +368,10 @@ document.addEventListener("DOMContentLoaded", () => {
       if (transferRefEl) transferRefEl.textContent = orderId;
 
       button.disabled = !items.length;
+      if (voucherInput) voucherInput.disabled = !items.length;
+      if (applyVoucherBtn) applyVoucherBtn.disabled = !items.length;
+
+      renderVouchers();
       cartApi.updateCount(items);
     } catch (error) {
       cartApi.showError(orderList, error);
@@ -170,8 +400,8 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      const { subtotal, shipping, discount, total } =
-        cartApi.calculateSummary(items);
+      const { subtotal, shipping, discount, voucherDiscount, total } =
+        getOrderFinancials(items);
       savedTotal = total;
 
       const formData = new FormData(form);
@@ -204,6 +434,13 @@ document.addEventListener("DOMContentLoaded", () => {
           method: formData.get("shipping") || "standard",
           fee: shipping,
         },
+        voucher: appliedVoucher
+          ? {
+              code: appliedVoucher.code,
+              title: appliedVoucher.title,
+              discountAmount: voucherDiscount,
+            }
+          : null,
         summary: {
           subtotal,
           shipping,
@@ -236,6 +473,12 @@ document.addEventListener("DOMContentLoaded", () => {
       form.querySelectorAll("input, select, textarea").forEach((el) => {
         el.disabled = true;
       });
+      summaryPanel
+        .querySelectorAll(".voucher-box input, .voucher-box button")
+        .forEach((el) => {
+          el.disabled = true;
+        });
+
       button.disabled = true;
       button.textContent = "Đã đặt hàng";
       showResult({
@@ -264,6 +507,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
   });
+
   const phoneInput = form.querySelector("#phone");
   phoneInput?.addEventListener("input", () => {
     phoneInput.value = phoneInput.value
@@ -271,6 +515,7 @@ document.addEventListener("DOMContentLoaded", () => {
       .replace(/\D/g, "")
       .slice(0, 10);
   });
+
   form.querySelectorAll('input[name="payment"]').forEach((input) => {
     const option = input.closest(".payment-option");
     option?.classList.toggle("is-selected", input.checked);
@@ -284,13 +529,16 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
   });
+
   const selectedPayment = form.querySelector('input[name="payment"]:checked');
   if (transferPanel) {
     transferPanel.hidden =
       !selectedPayment || selectedPayment.value !== "bank-transfer";
   }
+
   window.addEventListener("bookback:cart-changed", render);
   render();
+
   const statusBox = document.querySelector("[data-checkout-status]");
   const orderModal = document.getElementById("orderSuccessModal");
   const modalCode = document.getElementById("modalOrderCode");
@@ -318,6 +566,7 @@ document.addEventListener("DOMContentLoaded", () => {
       attributeFilter: ["hidden"],
     });
   }
+
   if (continueBtn) {
     continueBtn.addEventListener("click", (e) => {
       e.preventDefault();

@@ -19,7 +19,6 @@
             <a href="register.html">Đăng ký</a>
           </div>
           <div class="top-right">
-            
             <button
               type="button"
               class="theme-toggle"
@@ -148,6 +147,7 @@
                   <option value="Long Biên">Long Biên</option>
                 </select>
               </div>
+
               <div class="field full">
                 <label for="address">Địa chỉ nhận hàng</label>
                 <textarea
@@ -158,6 +158,7 @@
                   required
                 ></textarea>
               </div>
+
               <div class="field full">
                 <label for="order-note">Ghi chú đơn hàng</label>
                 <textarea
@@ -195,6 +196,7 @@
                   <small>Thanh toán trực tiếp khi nhận sách.</small>
                 </span>
               </label>
+
               <label class="payment-option">
                 <input type="radio" name="payment" value="bank-transfer" />
                 <span>
@@ -202,6 +204,7 @@
                   <small>Quét VietQR để chuyển khoản qua ACB.</small>
                 </span>
               </label>
+
               <section
                 class="bank-transfer-details"
                 data-bank-transfer
@@ -243,6 +246,29 @@
             <p class="cart-empty">Giỏ hàng đang trống.</p>
           </div>
 
+          <div class="voucher-box">
+            <div class="voucher-header">
+              <span>Mã giảm giá</span>
+              <span class="voucher-badge" data-voucher-badge hidden></span>
+            </div>
+
+            <div class="voucher-input-row">
+              <input
+                type="text"
+                id="voucher-code-input"
+                placeholder="Nhập mã (VD: BOOK10)"
+                autocomplete="off"
+              />
+              <button type="button" id="apply-voucher-btn">Áp dụng</button>
+            </div>
+            <p class="voucher-msg" data-voucher-msg aria-live="polite"></p>
+
+            <div class="voucher-list-title">
+              Hoặc chọn mã khả dụng (tối đa 1 mã):
+            </div>
+            <div class="voucher-list" data-voucher-list></div>
+          </div>
+
           <div class="summary-row">
             <span>Tạm tính</span>
             <strong data-cart-subtotal>0đ</strong>
@@ -253,7 +279,7 @@
           </div>
           <div class="summary-row">
             <span>Giảm giá</span>
-            <strong data-cart-discount>-0đ</strong>
+            <strong data-cart-discount>0đ</strong>
           </div>
           <div class="summary-row total">
             <span>Tổng thanh toán</span>
@@ -263,6 +289,7 @@
           <button class="checkout-btn" type="submit" form="checkout-form">
             Xác nhận đặt hàng
           </button>
+
           <section
             class="order-result"
             data-checkout-status

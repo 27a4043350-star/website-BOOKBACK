@@ -16,42 +16,65 @@ document.addEventListener("DOMContentLoaded", () => {
   const orderId = `BB-${Date.now().toString(36).toUpperCase()}`;
   let orderSubmitted = false;
 
-  const AVAILABLE_VOUCHERS = [
+  // Danh sách toàn bộ mã đồng bộ với trang Khuyến mãi (3 mã đang diễn ra, 2 mã đã kết thúc)
+  const PROMOTION_VOUCHERS = [
+    {
+      code: "LANDAU15",
+      title: "Ghé Thăm Lần Đầu - Giảm 15%",
+      desc: "Giảm 15% tổng đơn giáo trình đầu tiên",
+      type: "percent",
+      value: 15,
+      maxDiscount: null,
+      minOrder: 0,
+      status: "active",
+    },
     {
       code: "TRIAN2011",
-      title: "Tri ân 20/11 - Giảm 20%",
-      desc: "Giảm 20% (tối đa 50.000đ) cho đơn từ 50.000đ",
+      title: "Tri Ân Nhà Giáo 20/11 - Giảm 20%",
+      desc: "Giảm 20% (tối đa 30.000đ) cho đơn từ 100.000đ",
       type: "percent",
       value: 20,
-      maxDiscount: 50000,
-      minOrder: 50000,
-    },
-    {
-      code: "BOOK10",
-      title: "Chào bạn mới - Giảm 10%",
-      desc: "Giảm 10% (tối đa 30.000đ) cho đơn từ 50.000đ",
-      type: "percent",
-      value: 10,
       maxDiscount: 30000,
-      minOrder: 50000,
+      minOrder: 100000,
+      status: "active",
     },
     {
-      code: "SVHVNH",
-      title: "Ưu đãi sinh viên HVNH",
-      desc: "Giảm trực tiếp 15.000đ cho đơn từ 80.000đ",
+      code: "FLASHSALE20",
+      title: "Flash Sale Giờ Vàng - Giảm 20K",
+      desc: "Giảm trực tiếp 20.000đ cho đơn từ 120.000đ",
+      type: "fixed",
+      value: 20000,
+      minOrder: 120000,
+      status: "active",
+    },
+    {
+      code: "TANSINHVIEN25",
+      title: "Chào Tân Sinh Viên - Giảm 25%",
+      desc: "Giảm 25% trọn bộ sách đại cương (01/09 - 30/09)",
+      type: "percent",
+      value: 25,
+      minOrder: 0,
+      status: "expired",
+    },
+    {
+      code: "ONTHI15K",
+      title: "Tuần Lễ Vàng Ôn Thi - Giảm 15K",
+      desc: "Giảm ngay 15.000đ khi mua combo ôn thi (01/06 - 15/06)",
       type: "fixed",
       value: 15000,
-      minOrder: 80000,
-    },
-    {
-      code: "FREESHIP",
-      title: "Hỗ trợ phí vận chuyển",
-      desc: "Giảm tối đa 20.000đ phí vận chuyển",
-      type: "shipping",
-      value: 20000,
       minOrder: 0,
+      status: "expired",
     },
   ];
+
+  // Tự động nhận diện các mã còn đang hoạt động
+  const AVAILABLE_VOUCHERS = PROMOTION_VOUCHERS.filter(
+    (voucher) => voucher.status === "active",
+  );
+
+  if (voucherInput) {
+    voucherInput.placeholder = "Nhập mã (VD: LANDAU15)";
+  }
 
   // Chỉ lưu duy nhất 1 voucher đang áp dụng
   let appliedVoucher = null;
@@ -107,17 +130,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function getOrderFinancials(items) {
     const base = cartApi.calculateSummary(items);
+    const subtotal = Number(base.subtotal) || 0;
+    const shipping = Number(base.shipping) || 0;
+    const baseDiscount = Number(base.discount) || 0;
 
     if (
       appliedVoucher &&
-      (base.subtotal <= 0 || base.subtotal < appliedVoucher.minOrder)
+      (subtotal <= 0 || subtotal < appliedVoucher.minOrder)
     ) {
       const removedCode = appliedVoucher.code;
       const minOrderText = cartApi.formatMoney(appliedVoucher.minOrder);
       appliedVoucher = null;
       if (voucherInput) voucherInput.value = "";
       updateVoucherBadge();
-      if (base.subtotal > 0) {
+      if (subtotal > 0) {
         setVoucherFeedback(
           `Đã gỡ mã ${removedCode} vì đơn chưa đạt tối thiểu ${minOrderText}.`,
           "error",
@@ -127,22 +153,16 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    const voucherDiscount = calculateVoucherDiscount(
-      base.subtotal,
-      base.shipping,
-    );
+    const voucherDiscount = calculateVoucherDiscount(subtotal, shipping);
     const totalDiscount = Math.min(
-      base.subtotal + base.shipping,
-      base.discount + voucherDiscount,
+      subtotal + shipping,
+      baseDiscount + voucherDiscount,
     );
-    const finalTotal = Math.max(
-      0,
-      base.subtotal + base.shipping - totalDiscount,
-    );
+    const finalTotal = Math.max(0, subtotal + shipping - totalDiscount);
 
     return {
-      subtotal: base.subtotal,
-      shipping: base.shipping,
+      subtotal,
+      shipping,
       discount: totalDiscount,
       voucherDiscount,
       total: finalTotal,
@@ -212,29 +232,37 @@ document.addEventListener("DOMContentLoaded", () => {
     const items = cartApi.read();
     const { subtotal } = cartApi.calculateSummary(items);
 
-    if (!items.length || subtotal <= 0) {
+    if (!items.length || (Number(subtotal) || 0) <= 0) {
       setVoucherFeedback("Giỏ hàng đang trống, chưa thể áp dụng mã.", "error");
       return;
     }
 
-    const found = AVAILABLE_VOUCHERS.find((v) => v.code === code);
-    if (!found) {
-      setVoucherFeedback(`Mã "${code}" không hợp lệ hoặc đã hết hạn.`, "error");
+    const matchedVoucher = PROMOTION_VOUCHERS.find((v) => v.code === code);
+    if (!matchedVoucher) {
+      setVoucherFeedback(`Mã "${code}" không hợp lệ.`, "error");
       return;
     }
 
-    if (subtotal < found.minOrder) {
+    if (matchedVoucher.status !== "active") {
+      setVoucherFeedback(`Mã "${code}" đã hết hạn sử dụng.`, "error");
+      return;
+    }
+
+    if (subtotal < matchedVoucher.minOrder) {
       setVoucherFeedback(
-        `Mã ${found.code} chỉ áp dụng cho đơn từ ${cartApi.formatMoney(found.minOrder)}.`,
+        `Mã ${matchedVoucher.code} chỉ áp dụng cho đơn từ ${cartApi.formatMoney(matchedVoucher.minOrder)}.`,
         "error",
       );
       return;
     }
 
-    appliedVoucher = found;
-    if (voucherInput) voucherInput.value = found.code;
+    appliedVoucher = matchedVoucher;
+    if (voucherInput) voucherInput.value = matchedVoucher.code;
     updateVoucherBadge();
-    setVoucherFeedback(`Áp dụng thành công mã ${found.code}!`, "success");
+    setVoucherFeedback(
+      `Áp dụng thành công mã ${matchedVoucher.code}!`,
+      "success",
+    );
     render();
   }
 

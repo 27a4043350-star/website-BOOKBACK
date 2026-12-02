@@ -3,13 +3,75 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Khuyến mãi - BOOKBACK</title>
+    <title>Khuyến mãi – BOOKBACK</title>
     <link rel="stylesheet" href="../assets/css/main.css" />
     <link rel="stylesheet" href="../assets/css/promotion.css" />
   </head>
-
   <body id="top">
-    <main>
+    <!-- HEADER (Chuẩn đường dẫn cho thư mục pages/) -->
+    <header class="site-header">
+      <div class="top-bar">
+        <div class="container top-bar-inner">
+          <div class="top-left">
+            <a href="login.html">Đăng nhập</a>
+            <span class="sep">|</span>
+            <a href="register.html">Đăng ký</a>
+          </div>
+          <div class="top-right">
+            <button
+              type="button"
+              class="theme-toggle"
+              id="themeToggle"
+              aria-label="Chuyển sang chế độ tối"
+              aria-pressed="false"
+              title="Chuyển đổi giao diện sáng tối"
+            >
+              <svg
+                class="bulb-icon"
+                viewBox="0 0 24 24"
+                width="22"
+                height="22"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M9 18h6" />
+                <path d="M10 22h4" />
+                <path
+                  d="M8.5 14.5a7 7 0 1 1 7 0c-.8.6-1.2 1.4-1.3 2.5h-4.4c-.1-1.1-.5-1.9-1.3-2.5Z"
+                />
+              </svg>
+            </button>
+            <a href="cart.html" class="top-cart">
+              Giỏ hàng <span class="cart-count">0</span> sản phẩm
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-main">
+        <div class="container header-inner">
+          <a href="../index.html" class="logo-block">
+            <span class="logo-text">BOOKBACK</span>
+            <span class="logo-slogan">Sách cũ – Quay trở lại với tri thức</span>
+          </a>
+
+          <nav class="nav" aria-label="Menu chính">
+            <a href="../index.html" class="nav-link">Trang chủ</a>
+            <a href="about.html" class="nav-link">Giới thiệu</a>
+            <a href="books.html" class="nav-link">Danh mục sách</a>
+            <a href="calculator.html" class="nav-link">Công cụ tính</a>
+            <a href="contact.html" class="nav-link">Liên hệ</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- PHẦN THÂN TRANG KHUYẾN MÃI -->
+    <main class="promo-page">
       <!-- 1. TIÊU ĐỀ TRANG CĂN GIỮA -->
       <section class="promo-hero">
         <div class="container">
@@ -46,9 +108,9 @@
               <div class="voucher-art theme-gold">
                 <span class="art-eyebrow">QUÀ CHÀO MỪNG BẠN MỚI</span>
                 <div class="art-headline">VOUCHER 15%</div>
-                <span class="art-sub">
-                  Giảm 15% tổng đơn giáo trình đầu tiên
-                </span>
+                <span class="art-sub"
+                  >Giảm 15% tổng đơn giáo trình đầu tiên</span
+                >
                 <span class="art-code-pill">NHẬP MÃ: LANDAU15</span>
               </div>
               <div class="voucher-body">

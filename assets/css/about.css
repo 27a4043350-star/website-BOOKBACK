@@ -518,3 +518,37 @@ main {
     justify-content: center;
   }
 }
+
+/* Tinh chỉnh riêng cho chế độ tối */
+:root[data-theme="dark"] .nav-link[aria-current="page"],
+:root[data-theme="dark"] .about-hero h1,
+:root[data-theme="dark"] .story-copy h2,
+:root[data-theme="dark"] .section-heading h2,
+:root[data-theme="dark"] .featured-book-card h3,
+:root[data-theme="dark"] .featured-book-price,
+:root[data-theme="dark"] .featured-book-link,
+:root[data-theme="dark"] .story-link,
+:root[data-theme="dark"] .commitment-item h3,
+:root[data-theme="dark"] .story-note {
+  color: #fffdf8;
+}
+
+:root[data-theme="dark"] .about-cta h2 {
+  color: #fffdf8;
+}
+
+:root[data-theme="dark"] .hero-button {
+  background: #496650;
+}
+
+:root[data-theme="dark"] .hero-button:hover {
+  background: #5c7d63;
+}
+
+:root[data-theme="dark"] .about-cta-button {
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .about-cta-button:hover {
+  color: var(--ink);
+}

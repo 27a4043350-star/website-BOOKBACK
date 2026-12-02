@@ -10,209 +10,21 @@
     />
     <link rel="stylesheet" href="assets/css/main.css" />
     <link rel="stylesheet" href="assets/css/sang.css" />
+    <script>
+      if (window.self === window.top) {
+        let justClosed = false;
+        try {
+          justClosed = sessionStorage.getItem("bb_just_closed_popup") === "1";
+          if (justClosed) {
+            sessionStorage.removeItem("bb_just_closed_popup");
+          }
+        } catch {}
 
-    <style>
-      /* ==================== POPUP ƯU ĐÃI ==================== */
-      .popup-backdrop {
-        position: fixed;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.6);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 99999;
-        padding: 16px;
-        opacity: 1;
-        visibility: visible;
-        transition:
-          opacity 0.3s ease,
-          visibility 0.3s ease;
-      }
-
-      .popup-backdrop.is-hidden {
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-      }
-
-      .promo-modal {
-        background: #ffffff;
-        border-radius: 20px;
-        max-width: 540px;
-        width: 100%;
-        padding: 32px 28px 28px;
-        position: relative;
-        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
-        text-align: center;
-        animation: popupIn 0.35s ease;
-      }
-
-      @keyframes popupIn {
-        from {
-          transform: scale(0.92) translateY(20px);
-          opacity: 0;
-        }
-        to {
-          transform: scale(1) translateY(0);
-          opacity: 1;
+        if (!justClosed) {
+          window.location.replace("pages/pop-up1.html");
         }
       }
-
-      .promo-close-btn {
-        position: absolute;
-        top: 14px;
-        right: 16px;
-        background: #f1f1f1;
-        border: none;
-        width: 34px;
-        height: 34px;
-        border-radius: 50%;
-        font-size: 22px;
-        line-height: 1;
-        color: #555;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: all 0.2s;
-      }
-      .promo-close-btn:hover {
-        background: #e63946;
-        color: white;
-      }
-
-      .promo-script {
-        margin: 0;
-        font-size: 14px;
-        color: #777;
-      }
-
-      .promo-brand {
-        margin: 6px 0 14px;
-        font-size: 32px;
-        font-weight: 800;
-        color: #111;
-        letter-spacing: -0.5px;
-      }
-
-      .promo-pill {
-        display: inline-block;
-        background: linear-gradient(90deg, #e63946, #ff4757);
-        color: white;
-        font-size: 13px;
-        font-weight: 700;
-        padding: 7px 18px;
-        border-radius: 50px;
-        margin-bottom: 24px;
-        box-shadow: 0 4px 12px rgba(230, 57, 70, 0.3);
-      }
-
-      .promo-cards {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 14px;
-        margin-bottom: 22px;
-      }
-
-      .promo-deal {
-        background: #fff5f5;
-        border: 2px solid #ffccd5;
-        border-radius: 14px;
-        padding: 16px 12px;
-        transition: transform 0.2s;
-      }
-      .promo-deal:hover {
-        transform: translateY(-3px);
-      }
-
-      .deal-tag {
-        font-size: 13px;
-        font-weight: 700;
-        color: #e63946;
-        margin-bottom: 4px;
-      }
-
-      .deal-sub {
-        font-size: 12px;
-        color: #888;
-      }
-
-      .deal-value {
-        font-size: 32px;
-        font-weight: 800;
-        color: #e63946;
-        line-height: 1.1;
-        margin: 6px 0;
-      }
-
-      .deal-code {
-        display: inline-block;
-        background: white;
-        border: 1.5px dashed #e63946;
-        font-size: 12px;
-        font-weight: 600;
-        padding: 4px 10px;
-        border-radius: 8px;
-        color: #e63946;
-      }
-
-      .promo-perks {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 12px 16px;
-        margin-bottom: 26px;
-        text-align: left;
-      }
-
-      .perk-item {
-        display: flex;
-        align-items: flex-start;
-        gap: 10px;
-        font-size: 13px;
-        color: #444;
-        line-height: 1.35;
-      }
-
-      .perk-icon {
-        font-size: 18px;
-        flex-shrink: 0;
-        margin-top: 1px;
-      }
-
-      .promo-cta {
-        display: block;
-        background: #111;
-        color: white !important;
-        text-decoration: none;
-        font-weight: 700;
-        font-size: 15px;
-        padding: 15px;
-        border-radius: 12px;
-        transition: all 0.25s;
-        letter-spacing: 0.3px;
-      }
-      .promo-cta:hover {
-        background: #e63946;
-        transform: translateY(-2px);
-        box-shadow: 0 8px 20px rgba(230, 57, 70, 0.35);
-      }
-
-      @media (max-width: 520px) {
-        .promo-cards,
-        .promo-perks {
-          grid-template-columns: 1fr;
-        }
-        .promo-modal {
-          padding: 26px 18px 22px;
-        }
-        .promo-brand {
-          font-size: 26px;
-        }
-        .deal-value {
-          font-size: 28px;
-        }
-      }
-    </style>
+    </script>
   </head>
   <body id="top">
     <header class="site-header">
@@ -225,7 +37,6 @@
             <a href="pages/register.html">Đăng ký</a>
           </div>
           <div class="top-right">
-            <a href="#" class="top-search" aria-label="Tìm kiếm">🔍</a>
             <button
               type="button"
               class="theme-toggle"
@@ -273,7 +84,7 @@
             <a href="pages/about.html" class="nav-link">Giới thiệu</a>
             <a href="pages/books.html" class="nav-link">Danh mục sách</a>
             <a href="pages/calculator.html" class="nav-link">Công cụ tính</a>
-            <a href="pages/contact.html" class="nav-link">Thu mua sách</a>
+            <a href="pages/contact.html" class="nav-link">Liên hệ</a>
           </nav>
         </div>
       </div>
@@ -451,134 +262,102 @@
                 aria-label="Xem đánh giá 3"
               ></button>
             </div>
+          </div>
         </div>
-    </div>
-</section>
+      </section>
 
-<!-- TIN TỨC ĐÁNG CHÚ Ý -->
-<section class="section home-news">
-    <div class="container">
-        <div class="section-header">
-            <h2 class="section-title">
-                Tin tức đáng chú ý
-            </h2>
+      <!-- TIN TỨC ĐÁNG CHÚ Ý -->
+      <section class="section home-news">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">Tin tức đáng chú ý</h2>
             <p class="section-desc">
-                Cập nhật những câu chuyện thú vị về sách và văn hóa đọc.
+              Cập nhật những câu chuyện thú vị về sách và văn hóa đọc.
             </p>
-        </div>
-        <div class="news-grid">
+          </div>
+          <div class="news-grid">
             <!-- Tin tức 1 -->
             <article class="news-card">
-                <a href="pages/Tin-Tuc/van-hoa-doc.html"
-                   class="news-image">
-                    <img
-                        src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=800&q=80"
-                        alt="Những cuốn sách dành cho việc đọc mỗi ngày">
+              <a href="pages/Tin-Tuc/van-hoa-doc.html" class="news-image">
+                <img
+                  src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=800&q=80"
+                  alt="Những cuốn sách dành cho việc đọc mỗi ngày"
+                />
+              </a>
+
+              <div class="news-content">
+                <span class="news-category"> Văn hóa đọc </span>
+                <h3>Đọc sách mỗi ngày – Nuôi dưỡng tri thức, mở rộng tư duy</h3>
+                <p>
+                  Đọc sách không chỉ giúp chúng ta tiếp thu kiến thức mà còn
+                  nuôi dưỡng khả năng tư duy, sáng tạo và khám phá thế giới.
+                </p>
+
+                <a
+                  href="../../pages/Tin-Tuc/van-hoa-doc.html"
+                  class="news-link"
+                >
+                  Đọc thêm
+                  <span>→</span>
                 </a>
-
-                <div class="news-content">
-                    <span class="news-category">
-                        Văn hóa đọc
-                    </span>
-                    <h3>
-                        Đọc sách mỗi ngày – Nuôi dưỡng tri thức, mở rộng tư duy
-                    </h3>
-                    <p>
-                        Đọc sách không chỉ giúp chúng ta tiếp thu
-                        kiến thức mà còn nuôi dưỡng khả năng tư duy,
-                        sáng tạo và khám phá thế giới.
-                    </p>
-
-                    <a href="../../pages/Tin-Tuc/van-hoa-doc.html"
-                       class="news-link">
-                        Đọc thêm
-                        <span>→</span>
-                    </a>
-
-                </div>
+              </div>
             </article>
 
             <!-- Tin tức 2 -->
             <article class="news-card">
+              <a href="pages/Tin-Tuc/sach-cu.html" class="news-image">
+                <img
+                  src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=800&q=80"
+                  alt="Không gian với những cuốn sách cũ"
+                />
+              </a>
 
-                <a href="pages/Tin-Tuc/sach-cu.html"
-                   class="news-image">
-                    <img
-                        src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=800&q=80"
-                        alt="Không gian với những cuốn sách cũ">
+              <div class="news-content">
+                <span class="news-category"> Sách cũ – Giá trị mới </span>
+
+                <h3>Sách cũ, giá trị mới – Khi tri thức được trao đi</h3>
+
+                <p>
+                  Một cuốn sách đã qua sử dụng vẫn có thể tiếp tục mang đến kiến
+                  thức và cảm hứng cho nhiều độc giả khác.
+                </p>
+
+                <a href="pages/Tin-Tuc/sach-cu.html" class="news-link">
+                  Đọc thêm
+                  <span>→</span>
                 </a>
-
-                <div class="news-content">
-
-                    <span class="news-category">
-                        Sách cũ – Giá trị mới
-                    </span>
-
-                    <h3>
-                        Sách cũ, giá trị mới – Khi tri thức
-                        được trao đi
-                    </h3>
-
-                    <p>
-                        Một cuốn sách đã qua sử dụng vẫn có thể
-                        tiếp tục mang đến kiến thức và cảm hứng
-                        cho nhiều độc giả khác.
-                    </p>
-
-                    <a href="pages/Tin-Tuc/sach-cu.html"
-                       class="news-link">
-                        Đọc thêm
-                        <span>→</span>
-                    </a>
-
-                </div>
+              </div>
             </article>
 
             <!-- Tin tức 3 -->
             <article class="news-card">
+              <a href="pages/Tin-Tuc/song-xanh.html" class="news-image">
+                <img
+                  src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=800&q=80"
+                  alt="Đọc sách và lối sống xanh"
+                />
+              </a>
 
-                <a href="pages/Tin-Tuc/song-xanh.html"
-                   class="news-image">
-                    <img
-                        src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=800&q=80"
-                        alt="Đọc sách và lối sống xanh">
+              <div class="news-content">
+                <span class="news-category"> Sống xanh </span>
+
+                <h3>Mua sách cũ – Lựa chọn nhỏ cho lối sống bền vững</h3>
+
+                <p>
+                  Lựa chọn sách đã qua sử dụng là cách thiết thực để kéo dài
+                  vòng đời sản phẩm và hạn chế lãng phí tài nguyên.
+                </p>
+
+                <a href="pages/Tin-Tuc/song-xanh.html" class="news-link">
+                  Đọc thêm
+                  <span>→</span>
                 </a>
-
-                <div class="news-content">
-
-                    <span class="news-category">
-                        Sống xanh
-                    </span>
-
-                    <h3>
-                        Mua sách cũ – Lựa chọn nhỏ cho
-                        lối sống bền vững
-                    </h3>
-
-                    <p>
-                        Lựa chọn sách đã qua sử dụng là cách
-                        thiết thực để kéo dài vòng đời sản phẩm
-                        và hạn chế lãng phí tài nguyên.
-                    </p>
-
-                    <a href="pages/Tin-Tuc/song-xanh.html"
-                       class="news-link">
-                        Đọc thêm
-                        <span>→</span>
-                    </a>
-
-                </div>
+              </div>
             </article>
-
+          </div>
         </div>
-    </div>
-</section>
-
-
-    
-</main>
-
-
+      </section>
+    </main>
 
     <!-- FOOTER -->
     <footer class="site-footer">
@@ -628,8 +407,8 @@
         <div class="footer-col">
           <h4 class="footer-title">Tiện ích</h4>
           <ul class="footer-links">
-            <li><a href="#">Tìm kiếm nhanh</a></li>
-            <li><a href="#">Đăng nhập / Đăng ký</a></li>
+            <li><a href="pages/login.html">Đăng nhập</a></li>
+            <li><a href="pages/register.html">Đăng ký</a></li>
             <li><a href="pages/cart.html">Giỏ hàng của bạn</a></li>
             <li><a href="pages/calculator.html">Công cụ tính giá sách</a></li>
           </ul>
@@ -642,7 +421,6 @@
             <li><a href="pages/about.html">Giới thiệu</a></li>
             <li><a href="pages/books.html">Danh mục sách</a></li>
             <li><a href="pages/contact.html">Liên hệ</a></li>
-            <li><a href="pages/contact.html">Thu mua sách</a></li>
           </ul>
         </div>
 
@@ -704,93 +482,6 @@
         </div>
       </div>
     </footer>
-
-    <!-- ==================== POP-UP ƯU ĐÃI ==================== -->
-    <div
-      class="popup-backdrop"
-      id="popupBackdrop"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Ưu đãi độc quyền BOOKBACK"
-    >
-      <div class="promo-modal">
-        <button
-          type="button"
-          class="promo-close-btn"
-          id="closePopupBtn"
-          aria-label="Đóng ưu đãi"
-        >
-          &times;
-        </button>
-
-        <p class="promo-script">Chào mừng bạn đến với</p>
-        <h2 class="promo-brand">BOOKBACK</h2>
-        <div class="promo-pill">ƯU ĐÃI SINH VIÊN HVNH – MUA SÁCH LÀ LỜI!</div>
-
-        <div class="promo-cards">
-          <div class="promo-deal">
-            <div class="deal-tag">⚡ BẠN MỚI</div>
-            <div class="deal-sub">Giảm ngay</div>
-            <div class="deal-value">15%</div>
-            <span class="deal-code">Mã: LANDAU15</span>
-          </div>
-
-          <div class="promo-deal">
-            <div class="deal-tag">🎁 TRI ÂN 20/11</div>
-            <div class="deal-sub">Ưu đãi đặc biệt</div>
-            <div class="deal-value">20%</div>
-            <span class="deal-code">Mã: TRIAN2011</span>
-          </div>
-        </div>
-
-        <div class="promo-perks">
-          <div class="perk-item">
-            <span class="perk-icon">⚡</span>
-            <span class="perk-text">FLASH SALE<br />Giảm 20K</span>
-          </div>
-          <div class="perk-item">
-            <span class="perk-icon">%</span>
-            <span class="perk-text">GIẢM TỚI 20%<br />Đơn giáo trình</span>
-          </div>
-          <div class="perk-item">
-            <span class="perk-icon">🎁</span>
-            <span class="perk-text">FREESHIP<br />Tại 12 Chùa Bộc</span>
-          </div>
-          <div class="perk-item">
-            <span class="perk-icon">✓</span>
-            <span class="perk-text">SÁCH CHỌN LỌC<br />Độ mới &gt;70%</span>
-          </div>
-        </div>
-
-        <a href="pages/promotion.html" class="promo-cta">
-          KHÁM PHÁ ƯU ĐÃI NGAY ›
-        </a>
-      </div>
-    </div>
-
-    <script>
-      document.addEventListener("DOMContentLoaded", () => {
-        const backdrop = document.getElementById("popupBackdrop");
-        const closeBtn = document.getElementById("closePopupBtn");
-        if (!backdrop || !closeBtn) return;
-
-        // Hiện popup mỗi lần vào trang chủ
-        function closePromoPopup() {
-          backdrop.classList.add("is-hidden");
-        }
-
-        closeBtn.addEventListener("click", closePromoPopup);
-        backdrop.addEventListener("click", (e) => {
-          if (e.target === backdrop) closePromoPopup();
-        });
-        document.addEventListener("keydown", (e) => {
-          if (e.key === "Escape" && !backdrop.classList.contains("is-hidden")) {
-            closePromoPopup();
-          }
-        });
-      });
-    </script>
-
     <script src="assets/js/chatbot.js" defer></script>
     <script src="assets/js/theme.js" defer></script>
     <script src="assets/js/main.js" defer></script>

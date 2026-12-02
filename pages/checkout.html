@@ -19,7 +19,6 @@
             <a href="register.html">Đăng ký</a>
           </div>
           <div class="top-right">
-            <a href="books.html" class="top-search" aria-label="Tìm kiếm">🔍</a>
             <button
               type="button"
               class="theme-toggle"
@@ -65,9 +64,8 @@
             <a href="../index.html" class="nav-link">Trang chủ</a>
             <a href="about.html" class="nav-link">Giới thiệu</a>
             <a href="books.html" class="nav-link">Danh mục sách</a>
-            <a href="promotion.html" class="nav-link">Khuyến mãi</a>
             <a href="calculator.html" class="nav-link">Công cụ tính</a>
-            <a href="contact.html" class="nav-link">Thu mua sách</a>
+            <a href="contact.html" class="nav-link">Liên hệ</a>
           </nav>
         </div>
       </div>
@@ -149,6 +147,7 @@
                   <option value="Long Biên">Long Biên</option>
                 </select>
               </div>
+
               <div class="field full">
                 <label for="address">Địa chỉ nhận hàng</label>
                 <textarea
@@ -159,6 +158,7 @@
                   required
                 ></textarea>
               </div>
+
               <div class="field full">
                 <label for="order-note">Ghi chú đơn hàng</label>
                 <textarea
@@ -196,6 +196,7 @@
                   <small>Thanh toán trực tiếp khi nhận sách.</small>
                 </span>
               </label>
+
               <label class="payment-option">
                 <input type="radio" name="payment" value="bank-transfer" />
                 <span>
@@ -203,6 +204,7 @@
                   <small>Quét VietQR để chuyển khoản qua ACB.</small>
                 </span>
               </label>
+
               <section
                 class="bank-transfer-details"
                 data-bank-transfer
@@ -244,56 +246,27 @@
             <p class="cart-empty">Giỏ hàng đang trống.</p>
           </div>
 
-          <!-- KHUNG MÃ GIẢM GIÁ KHẢ DỤNG BÊN PHẢI -->
-          <div class="checkout-voucher-box">
-            <div class="voucher-box-header">
-              <span>Mã giảm giá khả dụng</span>
+          <div class="voucher-box">
+            <div class="voucher-header">
+              <span>Mã giảm giá</span>
+              <span class="voucher-badge" data-voucher-badge hidden></span>
             </div>
 
-            <div class="voucher-manual-row">
+            <div class="voucher-input-row">
               <input
                 type="text"
                 id="voucher-code-input"
-                class="voucher-code-input"
-                placeholder="Nhập mã (VD: LANDAU15)"
+                placeholder="Nhập mã (VD: BOOK10)"
                 autocomplete="off"
               />
-              <button
-                type="button"
-                id="apply-manual-voucher-btn"
-                class="btn-apply-manual"
-              >
-                Áp dụng
-              </button>
+              <button type="button" id="apply-voucher-btn">Áp dụng</button>
             </div>
-            <p class="voucher-feedback" id="voucher-feedback" hidden></p>
+            <p class="voucher-msg" data-voucher-msg aria-live="polite"></p>
 
-            <div class="available-vouchers" id="available-vouchers"></div>
-          </div>
-
-          <!-- THẺ HIỂN THỊ MÃ ĐÃ CHỌN -->
-          <div class="selected-voucher-card" id="selected-voucher-card" hidden>
-            <div class="selected-voucher-left">
-              <div class="selected-voucher-info">
-                <div class="selected-voucher-code">
-                  Mã đang áp dụng:
-                  <strong id="selected-voucher-code-text"></strong>
-                </div>
-                <div
-                  class="selected-voucher-desc"
-                  id="selected-voucher-desc-text"
-                ></div>
-              </div>
+            <div class="voucher-list-title">
+              Hoặc chọn mã khả dụng (tối đa 1 mã):
             </div>
-            <button
-              type="button"
-              class="btn-remove-voucher"
-              id="remove-voucher-btn"
-              title="Bỏ chọn mã giảm giá"
-              aria-label="Bỏ chọn mã giảm giá"
-            >
-              &times;
-            </button>
+            <div class="voucher-list" data-voucher-list></div>
           </div>
 
           <div class="summary-row">
@@ -304,8 +277,8 @@
             <span>Phí vận chuyển</span>
             <strong data-cart-shipping>0đ</strong>
           </div>
-          <div class="summary-row discount-row">
-            <span data-discount-label>Giảm giá</span>
+          <div class="summary-row">
+            <span>Giảm giá</span>
             <strong data-cart-discount>0đ</strong>
           </div>
           <div class="summary-row total">
@@ -316,6 +289,7 @@
           <button class="checkout-btn" type="submit" form="checkout-form">
             Xác nhận đặt hàng
           </button>
+
           <section
             class="order-result"
             data-checkout-status
@@ -382,5 +356,6 @@
     <script src="../assets/js/cart-store.js" defer></script>
     <script src="../assets/js/checkout.js" defer></script>
     <script src="../assets/js/chatbot.js" defer></script>
+    <script src="../assets/js/theme.js" defer></script>
   </body>
 </html>

@@ -14,12 +14,12 @@
     <div class="top-bar">
         <div class="container top-bar-inner">
         <div class="top-left">
-            <a href="#">Đăng nhập</a>
-            <span class="sep">|</span>
-            <a href="#">Đăng ký</a>
+        <a href="../pages/login.html">Đăng nhập</a>
+        <span class="sep">|</span>
+        <a href="../pages/register.html">Đăng ký</a>
         </div>
         <div class="top-right">
-            <a href="#" class="top-search" aria-label="Tìm kiếm">🔍</a>
+            
             <a href="cart.html" class="top-cart">
             Giỏ hàng <span class="cart-count">0</span> sản phẩm
             </a>
@@ -40,7 +40,7 @@
             <a href="about.html" class="nav-link">Giới thiệu</a>
             <a href="books.html" class="nav-link active">Danh mục sách</a>
             <a href="calculator.html" class="nav-link">Công cụ tính</a>
-            <a href="contact.html" class="nav-link">Thu mua sách</a>
+            <a href="contact.html" class="nav-link">Liên hệ</a>
         </nav>
         </div>
     </div>
@@ -161,6 +161,9 @@
         <div class="col-md-8">
             <div class="book-list-section">
 
+    <!-- Trạng thái tải và số kết quả -->
+    <p id="book-status" role="status" aria-live="polite">Đang tải danh sách sách…</p>
+
     <!-- Nơi hiển thị sách -->
     <div class="row" id="book-list"></div>
 
@@ -180,7 +183,7 @@
     <div class="container footer-main">
         <!-- Cột Thông tin liên hệ -->
         <div class="footer-col footer-brand">
-        <a href="index.html" class="footer-logo">
+        <a href="../index.html" class="footer-logo">
             <span class="footer-logo-text">BOOKBACK</span>
         </a>
         <p class="footer-slogan">Sách cũ – Quay trở lại với tri thức</p>
@@ -214,8 +217,8 @@
         <div class="footer-col">
         <h4 class="footer-title">Tiện ích</h4>
         <ul class="footer-links">
-            <li><a href="#">Tìm kiếm nhanh</a></li>
-            <li><a href="#">Đăng nhập / Đăng ký</a></li>
+            <li><a href="pages/login.html">Đăng nhập</a></li>
+            <li><a href="pages/register.html"> / Đăng ký</a></li>
             <li><a href="pages/cart.html">Giỏ hàng của bạn</a></li>
             <li><a href="pages/calculator.html">Công cụ tính giá sách</a></li>
         </ul>
@@ -224,12 +227,11 @@
         <!-- Cột Menu điều hướng phụ -->
         <div class="footer-col">
         <h4 class="footer-title">Menu</h4>
-        <ul class="footer-links">
+         <ul class="footer-links">
             <li><a href="index.html">Trang chủ</a></li>
-            <li><a href="pages/about.html">Giới thiệu</a></li>
-            <li><a href="pages/books.html">Danh mục sách</a></li>
-            <li><a href="pages/contact.html">Liên hệ</a></li>
-            <li><a href="pages/contact.html">Thu mua sách</a></li>
+            <li><a href="about.html">Giới thiệu</a></li>
+            <li><a href="books.html">Danh mục sách</a></li>
+            <li><a href="contact.html">Liên hệ</a></li>
         </ul>
         </div>
 
@@ -237,20 +239,21 @@
         <div class="footer-col">
         <h4 class="footer-title">Chính sách</h4>
         <ul class="footer-links">
-            <li><a href="pages/Chinh-sach/chinh-sach-bao-mat.html">Chính sách bảo mật dữ liệu</a></li>
-            <li><a href="pages/Chinh-sach/chinh-sach-thanh-toan.html">Chính sách bảo mật thanh toán</a></li>
-            <li><a href="pages/Chinh-sach/chinh-sach-doi-tra.html">Chính sách đổi trả sản phẩm</a></li>
-            <li><a href="pages/Chinh-sach/chinh-sach-giao-hang.html">Chính sách giao hàng</a></li>
+            <li><a href="Chinh-sach/chinh-sach-bao-mat.html">Chính sách bảo mật dữ liệu</a></li>
+            <li><a href="Chinh-sach/chinh-sach-thanh-toan.html">Chính sách bảo mật thanh toán</a></li>
+            <li><a href="Chinh-sach/chinh-sach-doi-tra.html">Chính sách đổi trả sản phẩm</a></li>
+            <li><a href="Chinh-sach/chinh-sach-giao-hang.html">Chính sách giao hàng</a></li>
+        </ul>
         </div>
 
         <!-- Cột Hướng dẫn -->
         <div class="footer-col">
         <h4 class="footer-title">Hướng dẫn</h4>
         <ul class="footer-links">
-            <li><a href="pages/Huong-dan/huong-dan-mua-hang.html">Hướng dẫn mua hàng</a></li>
-            <li><a href="pages/Huong-dan/huong-dan-thanh-toan.html">Hướng dẫn thanh toán</a></li>
-            <li><a href="pages/Huong-dan/dieu-khoan-dich-vu.html">Điều khoản dịch vụ</a></li>
-            <li><a href="pages/contact.html">Gửi yêu cầu hỗ trợ</a></li>
+            <li><a href="Huong-dan/huong-dan-mua-hang.html">Hướng dẫn mua hàng</a></li>
+            <li><a href="Huong-dan/huong-dan-thanh-toan.html">Hướng dẫn thanh toán</a></li>
+            <li><a href="Huong-dan/dieu-khoan-dich-vu.html">Điều khoản dịch vụ</a></li>
+            <li><a href="contact.html">Gửi yêu cầu hỗ trợ</a></li>
         </ul>
         </div>
 
@@ -263,8 +266,9 @@
     </div>
 </footer>
 <script src="../assets/js/book-data.js" defer></script>
-<script src="../assets/js/book.js" defer></script>
+<script src="../assets/js/book-catalog.js" defer></script>
 <script src="../assets/js/main.js" defer></script>
 <script src="../assets/js/chatbot.js" defer></script>
+<script src="../assets/js/theme.js" defer></script>
 </body>
 </html>

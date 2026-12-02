@@ -409,3 +409,25 @@
     }
 
 }
+
+
+/* Thông báo kiểm tra tài khoản */
+.auth-message {
+    margin: 0 0 16px;
+    padding: 11px 13px;
+    border-radius: 7px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.auth-message.error {
+    color: #a83232;
+    background: #fcecec;
+    border: 1px solid #efcaca;
+}
+
+.auth-message.success {
+    color: #28633c;
+    background: #eaf5ed;
+    border: 1px solid #c8e3ce;
+}

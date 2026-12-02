@@ -1,0 +1,420 @@
+.account-page {
+  min-height: 600px;
+  padding: 40px 0 64px;
+}
+
+.account-layout {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+/* SIDEBAR */
+.account-sidebar {
+  padding: 26px 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.account-user {
+  padding-bottom: 24px;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.account-avatar {
+  display: grid;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 14px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--forest);
+  color: #fff;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.account-user h2 {
+  margin: 0 0 7px;
+  color: var(--ink);
+  font-size: 1.15rem;
+}
+
+.account-user p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.account-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 20px;
+}
+
+.account-menu-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 13px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.95rem;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.account-menu-link:hover,
+.account-menu-link.active {
+  background: var(--forest);
+  color: #fff;
+}
+
+.account-menu-icon {
+  width: 20px;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+.account-menu-link.logout-link {
+  margin-top: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--danger);
+}
+
+/* NỘI DUNG CHÍNH */
+.account-content {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.account-welcome {
+  padding: 20px 22px;
+  border-left: 5px solid var(--gold);
+  background: var(--card);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+.account-welcome h1 {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-size: 1.65rem;
+}
+
+.account-welcome p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.account-card {
+  min-width: 0;
+  padding: 26px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.account-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.account-card-heading > div {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.account-card-heading h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.2rem;
+}
+
+.account-section-icon {
+  color: var(--gold);
+  font-size: 1.25rem;
+}
+
+.account-edit-btn {
+  padding: 8px 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--forest-2);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.account-edit-btn:hover {
+  background: var(--forest-soft);
+}
+
+/* THÔNG TIN CÁ NHÂN */
+.profile-information {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.profile-item {
+  display: flex;
+  min-width: 0;
+  min-height: 76px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  padding: 13px 15px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.profile-item span {
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.profile-item strong {
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+/* FORM CHỈNH SỬA */
+.profile-edit-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.profile-edit-form[hidden] {
+  display: none;
+}
+
+.profile-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.profile-form-field label {
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.profile-form-field input,
+.profile-form-field textarea {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  outline: none;
+}
+
+.profile-form-field input:focus,
+.profile-form-field textarea:focus {
+  border-color: var(--gold);
+}
+
+.profile-form-field textarea {
+  resize: vertical;
+}
+
+.profile-form-full {
+  grid-column: 1 / -1;
+}
+
+.profile-form-actions {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.account-cancel-btn,
+.account-save-btn {
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.account-cancel-btn {
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+}
+
+.account-save-btn {
+  border: 1px solid var(--forest);
+  background: var(--forest);
+  color: #fff;
+}
+
+.account-save-btn:hover {
+  background: var(--forest-hover);
+}
+
+/* BẢNG ĐƠN HÀNG */
+.orders-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.account-orders-table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.account-orders-table th {
+  padding: 14px 12px;
+  background: var(--forest-soft);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.account-orders-table td {
+  padding: 16px 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+.account-orders-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.account-orders-table .orders-loading,
+.account-orders-table .orders-empty {
+  padding: 32px 15px;
+  color: var(--muted);
+  text-align: center;
+  white-space: normal;
+}
+
+.order-status {
+  display: inline-block;
+  padding: 6px 9px;
+  border-radius: 20px;
+  background: var(--gold-soft);
+  color: var(--gold-dark);
+  font-size: 0.78rem;
+}
+
+/* TOP BAR */
+.account-top-logout {
+  margin-left: 16px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.account-top-logout:hover {
+  color: var(--gold);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .account-layout {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .account-card {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 700px) {
+  .account-page {
+    padding: 24px 0 40px;
+  }
+
+  .account-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .account-sidebar {
+    padding: 20px;
+  }
+
+  .account-menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .account-menu-link.logout-link {
+    margin-top: 0;
+    padding-top: 12px;
+    border-top: 0;
+    border-radius: var(--radius-md);
+  }
+
+  .profile-information {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-edit-form {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-form-full,
+  .profile-form-actions {
+    grid-column: auto;
+  }
+
+  .account-welcome h1 {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .account-menu {
+    grid-template-columns: 1fr;
+  }
+
+  .account-card-heading {
+    align-items: flex-start;
+  }
+
+  .account-top-logout {
+    margin-left: 8px;
+  }
+}

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tài khoản của tôi - BOOKBACK</title>
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/account.css">
+</head>
+<body id="top">
+ 
+  <header class="site-header">
+    <div class="top-bar">
+      <div class="container top-bar-inner">
+        <div class="top-left">
+          <span id="accountTopGreeting">Tài khoản BOOKBACK</span>
+        </div>
+
+        <div class="top-right">
+          <a href="cart.html" class="top-cart">Giỏ hàng<span class="cart-count">0</span> sản phẩm</a>
+          <button type="button" class="account-top-logout" id="topLogoutBtn">Đăng xuất</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-main">
+      <div class="container header-inner">
+        <a href="../index.html" class="logo-block">
+          <span class="logo-text">BOOKBACK</span>
+          <span class="logo-slogan">Sách cũ – Quay trở lại với tri thức</span>
+        </a>
+
+        <nav class="nav" aria-label="Menu chính">
+          <a href="../index.html" class="nav-link">Trang chủ</a>
+          <a href="about.html" class="nav-link">Giới thiệu</a>
+          <a href="books.html" class="nav-link">Danh mục sách</a>
+          <a href="calculator.html" class="nav-link">Công cụ tính</a>
+          <a href="contact.html" class="nav-link">Liên hệ</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="account-page">
+    <div class="container account-layout">
+
+      <aside class="account-sidebar">
+        <div class="account-user">
+          <div class="account-avatar" id="accountAvatar">B</div>
+          <h2 id="sidebarUserName">Người dùng</h2>
+          <p id="sidebarUserEmail">email@example.com</p>
+        </div>
+        <nav class="account-menu">
+          <a href="#profile" class="account-menu-link active">
+            <span class="account-menu-icon">♙</span>
+            Thông tin chung
+          </a>
+
+          <a href="#orders" class="account-menu-link">
+            <span class="account-menu-icon">▤</span>
+            Đơn hàng của tôi
+          </a>
+
+          <button type="button" class="account-menu-link" id="editProfileBtn">
+            <span class="account-menu-icon">✎</span>
+            Chỉnh sửa hồ sơ
+          </button>
+
+          <button type="button" class="account-menu-link logout-link" id="sidebarLogoutBtn">
+            <span class="account-menu-icon">⇥</span>
+            Đăng xuất
+          </button>
+        </nav>
+
+      </aside>
+
+      <!-- NỘI DUNG CHÍNH -->
+      <section class="account-content">
+
+        <!-- LỜI CHÀO -->
+        <div class="account-welcome">
+          <h1>Xin chào, <span id="welcomeUserName">bạn</span>!</h1>
+          <p>
+            Quản lý thông tin cá nhân và theo dõi các đơn hàng của bạn tại BOOKBACK.
+          </p>
+        </div>
+
+        <!-- THÔNG TIN CÁ NHÂN -->
+        <section class="account-card" id="profile">
+          <div class="account-card-heading">
+            <div>
+              <span class="account-section-icon">▣</span>
+              <h2>Thông tin cá nhân</h2>
+            </div>
+
+            <button type="button" class="account-edit-btn" id="profileEditInline">
+              Chỉnh sửa
+            </button>
+          </div>
+
+          <div class="profile-information" id="profileInformation">
+            <div class="profile-item">
+              <span>Họ và tên</span>
+              <strong id="profileName">Đang tải...</strong>
+            </div>
+
+            <div class="profile-item">
+              <span>Email</span>
+              <strong id="profileEmail">Đang tải...</strong>
+            </div>
+
+            <div class="profile-item">
+              <span>Số điện thoại</span>
+              <strong id="profilePhone">Chưa cập nhật</strong>
+            </div>
+
+            <div class="profile-item">
+              <span>Địa chỉ</span>
+              <strong id="profileAddress">Chưa cập nhật</strong>
+            </div>
+          </div>
+
+          <!-- FORM CHỈNH SỬA -->
+          <form class="profile-edit-form" id="profileEditForm" hidden>
+            <div class="profile-form-field">
+              <label for="editName">Họ và tên</label>
+              <input type="text" id="editName" required>
+            </div>
+
+            <div class="profile-form-field">
+              <label for="editPhone">Số điện thoại</label>
+              <input type="tel" id="editPhone" placeholder="Nhập số điện thoại">
+            </div>
+
+            <div class="profile-form-field profile-form-full">
+              <label for="editAddress">Địa chỉ</label>
+              <textarea id="editAddress" rows="3" placeholder="Nhập địa chỉ của bạn"></textarea>
+            </div>
+
+            <div class="profile-form-actions">
+              <button type="button" class="account-cancel-btn" id="cancelEditBtn">
+                Hủy
+              </button>
+              <button type="submit" class="account-save-btn">
+                Lưu thay đổi
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- ĐƠN HÀNG GẦN ĐÂY -->
+        <section class="account-card orders-card" id="orders">
+          <div class="account-card-heading">
+            <div>
+              <span class="account-section-icon">▤</span>
+              <h2>Đơn hàng gần đây</h2>
+            </div>
+          </div>
+
+          <div class="orders-table-wrap">
+            <table class="account-orders-table">
+              <thead>
+                <tr>
+                  <th>Mã đơn hàng</th>
+                  <th>Ngày đặt</th>
+                  <th>Sản phẩm</th>
+                  <th>Tổng tiền</th>
+                  <th>Trạng thái</th>
+                </tr>
+              </thead>
+
+              <tbody id="accountOrdersBody">
+                <tr>
+                  <td colspan="5" class="orders-loading">
+                    Đang tải đơn hàng...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </section>
+    </div>
+  </main>
+  <div data-site-footer></div>
+
+  <script src="../assets/js/theme.js" defer></script>
+  <script src="../assets/js/footer.js" defer></script>
+  <script src="../assets/js/account.js" defer></script>
+  <script src="../../assets/js/account-state.js" defer></script>
+
+</body>
+</html>

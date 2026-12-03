@@ -13,12 +13,11 @@
       <div class="top-bar">
         <div class="container top-bar-inner">
           <div class="top-left">
-            <a href="#">Đăng nhập</a>
+            <a href="../pages/login.html">Đăng nhập</a>
             <span class="sep">|</span>
-            <a href="#">Đăng ký</a>
+            <a href="../pages/register.html">Đăng ký</a>
           </div>
           <div class="top-right">
-            
             <a href="cart.html" class="top-cart">
               Giỏ hàng <span class="cart-count">0</span> sản phẩm
             </a>
@@ -33,7 +32,9 @@
           </a>
           <nav class="nav" aria-label="Menu chính">
             <a href="../index.html" class="nav-link">Trang chủ</a>
-            <a href="about.html" class="nav-link active" aria-current="page">Giới thiệu</a>
+            <a href="about.html" class="nav-link active" aria-current="page"
+              >Giới thiệu</a
+            >
             <a href="books.html" class="nav-link">Danh mục sách</a>
             <a href="calculator.html" class="nav-link">Công cụ tính</a>
             <a href="contact.html" class="nav-link">Liên hệ</a>
@@ -69,18 +70,18 @@
         </div>
         <div
           class="story-visual"
-          aria-label="Sách được tiếp tục trao đến người đọc mới"
+          aria-label="Sách khoa CNTT được tiếp tục trao đến người đọc mới"
         >
           <figure class="story-book story-book-back">
             <img
-              src="../assets/images/MKT-can-ban.jpg"
-              alt="Sách Marketing căn bản"
+              src="../assets/images/books/cntt-kts/B005.jpg"
+              alt="Công nghệ phần mềm"
             />
           </figure>
           <figure class="story-book story-book-front">
             <img
-              src="../assets/images/giao-trinh-C++.webp"
-              alt="Giáo trình Lập trình C++"
+              src="../assets/images/books/cntt-kts/B001.jpg"
+              alt="Liệu IT đã hết thời?"
             />
           </figure>
           <span class="story-note">Đọc tiếp · Trao tay · Lan tỏa</span>
@@ -89,30 +90,36 @@
 
       <section class="about-section featured-books-section">
         <div class="section-heading">
-          <span class="eyebrow">Chọn cuốn sách tiếp theo</span>
           <h2>Sách được quan tâm</h2>
+          <p class="section-subtitle">
+            Khám phá những cuốn sách đáng chú ý tại BOOKBACK.
+          </p>
         </div>
         <div class="featured-book-grid">
           <article class="featured-book-card">
             <a
               class="featured-book-cover"
-              href="books.html"
-              aria-label="Khám phá Giáo trình Lập trình C++"
+              href="book-detail.html?id=B001"
+              aria-label="Xem chi tiết Liệu IT đã hết thời?"
             >
+              <span class="book-condition-badge">90% mới</span>
               <img
-                src="../assets/images/giao-trinh-C++.webp"
-                alt="Bìa Giáo trình Lập trình C++"
+                src="../assets/images/books/cntt-kts/B001.jpg"
+                alt="Bìa sách Liệu IT đã hết thời? Công nghệ thông tin và sự xói mòn của lợi thế cạnh tranh"
                 loading="lazy"
               />
             </a>
             <div class="featured-book-copy">
-              <h3>Giáo trình Lập trình C++</h3>
-              <p class="featured-book-description">
-                Kiến thức nền tảng về lập trình C++.
-              </p>
-              <p class="featured-book-price">80.000đ</p>
-              <a class="featured-book-link" href="books.html"
-                >Xem danh mục sách <span aria-hidden="true">→</span></a
+              <h3>
+                Liệu IT đã hết thời? Công nghệ thông tin và sự xói mòn của lợi
+                thế cạnh tranh
+              </h3>
+              <div class="featured-book-price-row">
+                <span class="featured-book-old-price">120.000đ</span>
+                <span class="featured-book-price">85.000đ</span>
+              </div>
+              <a class="featured-book-btn" href="book-detail.html?id=B001"
+                >Xem chi tiết</a
               >
             </div>
           </article>
@@ -120,64 +127,103 @@
           <article class="featured-book-card">
             <a
               class="featured-book-cover"
-              href="books.html"
-              aria-label="Khám phá Marketing căn bản"
+              href="book-detail.html?id=B002"
+              aria-label="Xem chi tiết Công nghệ bán dẫn tiên tiến"
             >
+              <span class="book-condition-badge">95% mới</span>
               <img
-                src="../assets/images/MKT-can-ban.jpg"
-                alt="Bìa sách Marketing căn bản"
+                src="../assets/images/books/cntt-kts/B002.jpg"
+                alt="Bìa sách Công nghệ bán dẫn tiên tiến"
                 loading="lazy"
               />
             </a>
             <div class="featured-book-copy">
-              <h3>Marketing căn bản</h3>
-              <p class="featured-book-description">
-                Nhập môn marketing và nghiên cứu thị trường.
-              </p>
-              <p class="featured-book-price">100.000đ</p>
-              <a class="featured-book-link" href="books.html"
-                >Xem danh mục sách <span aria-hidden="true">→</span></a
+              <h3>Công nghệ bán dẫn tiên tiến</h3>
+              <div class="featured-book-price-row">
+                <span class="featured-book-old-price">135.000đ</span>
+                <span class="featured-book-price">95.000đ</span>
+              </div>
+              <a class="featured-book-btn" href="book-detail.html?id=B002"
+                >Xem chi tiết</a
+              >
+            </div>
+          </article>
+
+          <article class="featured-book-card">
+            <a
+              class="featured-book-cover"
+              href="book-detail.html?id=B003"
+              aria-label="Xem chi tiết Giáo trình Hệ thống thông tin quản lý"
+            >
+              <span class="book-condition-badge">85% mới</span>
+              <img
+                src="../assets/images/books/cntt-kts/B003.jpg"
+                alt="Bìa Giáo trình Hệ thống thông tin quản lý"
+                loading="lazy"
+              />
+            </a>
+            <div class="featured-book-copy">
+              <h3>Giáo trình Hệ thống thông tin quản lý</h3>
+              <div class="featured-book-price-row">
+                <span class="featured-book-old-price">95.000đ</span>
+                <span class="featured-book-price">65.000đ</span>
+              </div>
+              <a class="featured-book-btn" href="book-detail.html?id=B003"
+                >Xem chi tiết</a
+              >
+            </div>
+          </article>
+
+          <article class="featured-book-card">
+            <a
+              class="featured-book-cover"
+              href="book-detail.html?id=B004"
+              aria-label="Xem chi tiết Phân tích và thiết kế hệ thống thông tin quản lý"
+            >
+              <span class="book-condition-badge">90% mới</span>
+              <img
+                src="../assets/images/books/cntt-kts/B004.jpg"
+                alt="Bìa sách Phân tích và thiết kế hệ thống thông tin quản lý"
+                loading="lazy"
+              />
+            </a>
+            <div class="featured-book-copy">
+              <h3>Phân tích và thiết kế hệ thống thông tin quản lý</h3>
+              <div class="featured-book-price-row">
+                <span class="featured-book-old-price">110.000đ</span>
+                <span class="featured-book-price">75.000đ</span>
+              </div>
+              <a class="featured-book-btn" href="book-detail.html?id=B004"
+                >Xem chi tiết</a
+              >
+            </div>
+          </article>
+
+          <article class="featured-book-card">
+            <a
+              class="featured-book-cover"
+              href="book-detail.html?id=B005"
+              aria-label="Xem chi tiết Công nghệ phần mềm"
+            >
+              <span class="book-condition-badge">88% mới</span>
+              <img
+                src="../assets/images/books/cntt-kts/B005.jpg"
+                alt="Bìa sách Công nghệ phần mềm"
+                loading="lazy"
+              />
+            </a>
+            <div class="featured-book-copy">
+              <h3>Công nghệ phần mềm</h3>
+              <div class="featured-book-price-row">
+                <span class="featured-book-old-price">100.000đ</span>
+                <span class="featured-book-price">70.000đ</span>
+              </div>
+              <a class="featured-book-btn" href="book-detail.html?id=B005"
+                >Xem chi tiết</a
               >
             </div>
           </article>
         </div>
-      </section>
-
-      <section class="about-section value-section" id="gia-tri">
-        <div class="section-heading">
-          <span class="eyebrow">Giá trị BOOKBACK mang lại</span>
-          <h2>Thêm giá trị từ sách cũ</h2>
-        </div>
-        <ol class="value-list">
-          <li class="value-card">
-            <span class="value-number" aria-hidden="true">1.</span>
-            <div>
-              <strong>Tiết kiệm chi phí</strong>
-              <span>Sách học tập với mức giá phù hợp.</span>
-            </div>
-          </li>
-          <li class="value-card">
-            <span class="value-number" aria-hidden="true">2.</span>
-            <div>
-              <strong>Kết nối người đọc</strong>
-              <span>Sách đến đúng người cần đọc.</span>
-            </div>
-          </li>
-          <li class="value-card">
-            <span class="value-number" aria-hidden="true">3.</span>
-            <div>
-              <strong>Khuyến khích tái sử dụng</strong>
-              <span>Sách tiếp tục đồng hành cùng người học.</span>
-            </div>
-          </li>
-          <li class="value-card">
-            <span class="value-number" aria-hidden="true">4.</span>
-            <div>
-              <strong>Hạn chế lãng phí</strong>
-              <span>Trao cơ hội mới cho sách còn tốt.</span>
-            </div>
-          </li>
-        </ol>
       </section>
 
       <section class="about-section commitment-section">

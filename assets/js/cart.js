@@ -3,6 +3,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const summaryBox = document.querySelector(".summary-box");
   const cartHeader = cartPanel?.querySelector(".cart-header");
   const cartApi = window.BookbackCart;
+  const books =
+    typeof bookData !== "undefined" && Array.isArray(bookData) ? bookData : [];
 
   if (!cartPanel || !summaryBox || !cartApi) {
     return;
@@ -26,6 +28,9 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       items.forEach((item) => {
+        const matchedBook = books.find((book) => book.id === item.id);
+        const bookTitle = matchedBook?.title || item.title || "Sách BOOKBACK";
+
         const row = document.createElement("div");
         row.className = "cart-item";
         row.dataset.itemId = item.id;
@@ -35,7 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (item.image) {
           const image = document.createElement("img");
           image.src = item.image;
-          image.alt = item.title;
+          image.alt = bookTitle;
           thumb.append(image);
         } else {
           thumb.textContent = item.thumb || "BOOKBACK";
@@ -44,7 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const info = document.createElement("div");
         info.className = "book-info";
         const title = document.createElement("h3");
-        title.textContent = item.title;
+        title.textContent = bookTitle;
         const description = document.createElement("p");
         description.textContent = item.description || "";
         info.append(title, description);
@@ -59,7 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const decrease = document.createElement("button");
         decrease.type = "button";
         decrease.dataset.action = "decrease";
-        decrease.setAttribute("aria-label", `Giảm số lượng ${item.title}`);
+        decrease.setAttribute("aria-label", `Giảm số lượng ${bookTitle}`);
         decrease.textContent = "−";
 
         const amount = document.createElement("span");
@@ -68,7 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const increase = document.createElement("button");
         increase.type = "button";
         increase.dataset.action = "increase";
-        increase.setAttribute("aria-label", `Tăng số lượng ${item.title}`);
+        increase.setAttribute("aria-label", `Tăng số lượng ${bookTitle}`);
         increase.textContent = "+";
         increase.disabled = item.quantity >= item.stock;
 
@@ -78,7 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
         remove.type = "button";
         remove.className = "remove-btn";
         remove.dataset.action = "remove";
-        remove.setAttribute("aria-label", `Xóa ${item.title} khỏi giỏ hàng`);
+        remove.setAttribute("aria-label", `Xóa ${bookTitle} khỏi giỏ hàng`);
         remove.textContent = "Xóa";
 
         row.append(thumb, info, price, quantity, remove);

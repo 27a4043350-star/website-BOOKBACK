@@ -40,7 +40,7 @@
       .popup-backdrop {
         position: fixed;
         inset: 0;
-        background: rgba(15, 28, 21, 0.62);
+        background: rgba(15, 28, 21, 0.65);
         backdrop-filter: blur(3px);
         display: flex;
         align-items: center;
@@ -50,7 +50,7 @@
         animation: fadeIn 0.25s ease-out;
       }
 
-      /* Khung Pop-up chính giữa */
+      /* Khung Pop-up màu xanh rừng chủ đạo */
       .promo-modal {
         position: relative;
         width: 100%;
@@ -101,13 +101,12 @@
       }
 
       .promo-script {
-        font-family: Georgia, "Times New Roman", serif;
+        font-family: "Times New Roman", serif;
         font-style: italic;
-        font-size: 1rem;
+        font-size: 1.08rem;
         color: #f3dfb3;
         margin-bottom: 2px;
       }
-
       .promo-brand {
         font-size: clamp(1.75rem, 4vw, 2.25rem);
         font-weight: 900;
@@ -130,6 +129,9 @@
         box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
       }
 
+      /* =========================================================
+         2 THẺ VOUCHER CÓ MÀU SẮC ĐẶC TRƯNG
+         ========================================================= */
       .promo-cards {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -138,24 +140,101 @@
       }
 
       .promo-deal {
-        background: #fffdf8;
-        border: 1.5px solid #e6d7b5;
+        position: relative;
         border-radius: 16px;
         padding: 14px 10px;
-        box-shadow: 0 6px 14px rgba(29, 77, 59, 0.12);
+        cursor: pointer;
+        overflow: hidden;
+        transition: transform 0.2s ease;
+      }
+
+      .promo-deal:hover {
+        transform: translateY(-2px);
+      }
+
+      /* Rãnh khuyết 2 bên tạo dáng vé voucher */
+      .promo-deal::before,
+      .promo-deal::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: #2b614c;
+        transform: translateY(-50%);
+      }
+
+      .promo-deal::before {
+        left: -8px;
+      }
+
+      .promo-deal::after {
+        right: -8px;
+      }
+
+      /* Thẻ 1: Voucher Vàng Kem (BẠN MỚI 15%) */
+      .promo-deal.voucher-gold {
+        background: linear-gradient(135deg, #f8edd6 0%, #ead3a1 100%);
+        border: 1.5px dashed #b88936;
+        box-shadow: 0 6px 14px rgba(29, 77, 59, 0.16);
+      }
+
+      .voucher-gold .deal-tag,
+      .voucher-gold .deal-value {
+        color: #1d4d3b;
+      }
+
+      .voucher-gold .deal-sub {
+        color: #5a5343;
+      }
+
+      .voucher-gold .code-prefix {
+        color: #4f4634;
+      }
+
+      .voucher-gold .deal-code {
+        background: #1d4d3b;
+        color: #fffdf8;
+      }
+
+      /* Thẻ 2: Voucher Xanh Rừng Phối Vàng Đồng (TRI ÂN 20/11 - 20%) */
+      .promo-deal.voucher-forest {
+        background: linear-gradient(135deg, #183f30 0%, #2c624d 100%);
+        border: 1.5px dashed #e2be73;
+        box-shadow: 0 6px 14px rgba(24, 63, 48, 0.25);
+      }
+
+      .voucher-forest .deal-tag {
+        color: #f3dfb3;
+      }
+
+      .voucher-forest .deal-sub {
+        color: #d6e4dd;
+      }
+
+      .voucher-forest .deal-value {
+        color: #ffd97d;
+      }
+
+      .voucher-forest .code-prefix {
+        color: #e6d7b5;
+      }
+
+      .voucher-forest .deal-code {
+        background: #c69b4b;
+        color: #183529;
       }
 
       .deal-tag {
         font-size: 0.72rem;
         font-weight: 800;
-        color: #1d4d3b;
         text-transform: uppercase;
         margin-bottom: 2px;
       }
 
       .deal-sub {
         font-size: 0.7rem;
-        color: #6b726e;
         margin-bottom: 4px;
       }
 
@@ -163,18 +242,41 @@
         font-size: 2rem;
         font-weight: 900;
         line-height: 1.05;
-        color: #1d4d3b;
-        margin: 4px 0;
+        margin: 4px 0 8px;
+      }
+
+      /* Khu vực mã sạch (chỉ copy bản thân mã, không dính chữ "Mã:") */
+      .code-wrap {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+      }
+
+      .code-prefix {
+        font-size: 0.7rem;
+        font-weight: 700;
+        user-select: none;
+        -webkit-user-select: none;
       }
 
       .deal-code {
         display: inline-block;
-        font-size: 0.7rem;
-        font-weight: 700;
-        background: #edf3ef;
-        color: #1d4d3b;
-        padding: 2px 9px;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        padding: 3px 10px;
         border-radius: 999px;
+        user-select: all;
+        -webkit-user-select: all;
+        transition:
+          background-color 0.2s ease,
+          color 0.2s ease;
+      }
+
+      .deal-code.is-copied {
+        background: #2e7d32 !important;
+        color: #ffffff !important;
       }
 
       .promo-perks {
@@ -303,18 +405,36 @@
         <div class="promo-pill">ƯU ĐÃI SINH VIÊN HVNH – MUA SÁCH LÀ LỜI!</div>
 
         <div class="promo-cards">
-          <div class="promo-deal">
+          <div
+            class="promo-deal voucher-gold"
+            data-voucher="LANDAU15"
+            role="button"
+            tabindex="0"
+            title="Bấm để sao chép mã LANDAU15"
+          >
             <div class="deal-tag">⚡ BẠN MỚI</div>
             <div class="deal-sub">Giảm ngay</div>
             <div class="deal-value">15%</div>
-            <span class="deal-code">Mã: LANDAU15</span>
+            <div class="code-wrap">
+              <span class="code-prefix">Mã:</span>
+              <span class="deal-code">LANDAU15</span>
+            </div>
           </div>
 
-          <div class="promo-deal">
+          <div
+            class="promo-deal voucher-forest"
+            data-voucher="TRIAN2011"
+            role="button"
+            tabindex="0"
+            title="Bấm để sao chép mã TRIAN2011"
+          >
             <div class="deal-tag">🎁 TRI ÂN 20/11</div>
             <div class="deal-sub">Ưu đãi đặc biệt</div>
             <div class="deal-value">20%</div>
-            <span class="deal-code">Mã: TRIAN2011</span>
+            <div class="code-wrap">
+              <span class="code-prefix">Mã:</span>
+              <span class="deal-code">TRIAN2011</span>
+            </div>
           </div>
         </div>
 
@@ -360,25 +480,91 @@
       if (bgFrame) bgFrame.src = homeUrl;
       if (ctaLink) ctaLink.href = promoUrl;
 
+      // Đánh dấu vừa đóng pop-up để index.html không đẩy ngược lại gây lặp vô tận
       function goToHomePage() {
+        try {
+          sessionStorage.setItem("bb_just_closed_popup", "1");
+        } catch {}
         window.location.replace(homeUrl);
       }
 
-      // Bấm nút X -> đóng pop-up và mở trang chủ
       closeBtn.addEventListener("click", goToHomePage);
 
-      // Bấm ra vùng nền tối bên ngoài -> đóng pop-up và mở trang chủ
       backdrop.addEventListener("click", (e) => {
         if (e.target === backdrop) {
           goToHomePage();
         }
       });
 
-      // Bấm phím Esc -> đóng pop-up và mở trang chủ
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
           goToHomePage();
         }
+      });
+
+      // Chỉ copy duy nhất chuỗi mã sạch (không dính "Mã:" hay khoảng trắng)
+      async function copyPureVoucherCode(rawCode) {
+        const cleanCode = String(rawCode || "").trim();
+        if (!cleanCode) return false;
+
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(cleanCode);
+            return true;
+          }
+        } catch {}
+
+        const tempArea = document.createElement("textarea");
+        tempArea.value = cleanCode;
+        tempArea.setAttribute("readonly", "");
+        tempArea.style.position = "fixed";
+        tempArea.style.opacity = "0";
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        tempArea.setSelectionRange(0, cleanCode.length);
+
+        let ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch {}
+        document.body.removeChild(tempArea);
+        return ok;
+      }
+
+      document.querySelectorAll(".promo-deal[data-voucher]").forEach((card) => {
+        const pureCode = (card.getAttribute("data-voucher") || "").trim();
+        const badge = card.querySelector(".deal-code");
+        if (!pureCode || !badge) return;
+
+        // Nếu người dùng tự bôi đen bằng chuột và bấm Ctrl+C cũng chỉ copy đúng mã gốc
+        card.addEventListener("copy", (e) => {
+          e.preventDefault();
+          if (e.clipboardData) {
+            e.clipboardData.setData("text/plain", pureCode);
+          }
+        });
+
+        const handleCopy = async () => {
+          await copyPureVoucherCode(pureCode);
+          localStorage.setItem("bookback_saved_voucher", pureCode);
+
+          badge.textContent = "Đã copy ✓";
+          badge.classList.add("is-copied");
+
+          clearTimeout(card._copyTimer);
+          card._copyTimer = setTimeout(() => {
+            badge.textContent = pureCode;
+            badge.classList.remove("is-copied");
+          }, 1500);
+        };
+
+        card.addEventListener("click", handleCopy);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            handleCopy();
+          }
+        });
       });
     </script>
   </body>

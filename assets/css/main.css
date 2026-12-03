@@ -1161,3 +1161,28 @@ h4 { font-size: 1.15rem; }
         padding: 16px;
     }
 }
+
+/* Tên tài khoản trên thanh tiện ích */
+.top-bar .header-account-link {
+  color: var(--gold);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.top-bar .header-account-link:hover {
+  color: var(--gold-light, var(--gold));
+  text-decoration: underline;
+}
+
+.top-bar .header-logout {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.top-bar .header-logout:hover {
+  color: var(--gold);
+}

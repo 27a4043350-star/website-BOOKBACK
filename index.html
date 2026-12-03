@@ -72,22 +72,56 @@
       </div>
 
       <!-- HEADER CHÍNH -->
-      <div class="header-main">
-        <div class="container header-inner">
-          <a href="index.html" class="logo-block">
-            <span class="logo-text">BOOKBACK</span>
-            <span class="logo-slogan">Sách cũ – Quay trở lại với tri thức</span>
-          </a>
+      
+<div class="header-main">
+  <div class="container header-inner">
 
-          <nav class="nav" aria-label="Menu chính">
-            <a href="index.html" class="nav-link active">Trang chủ</a>
-            <a href="pages/about.html" class="nav-link">Giới thiệu</a>
-            <a href="pages/books.html" class="nav-link">Danh mục sách</a>
-            <a href="pages/calculator.html" class="nav-link">Công cụ tính</a>
-            <a href="pages/contact.html" class="nav-link">Liên hệ</a>
-          </nav>
-        </div>
+    <!-- Logo BOOKBACK -->
+    <a href="index.html" class="logo-block">
+      <span class="logo-text">BOOKBACK</span>
+      <span class="logo-slogan">Sách cũ – Quay trở lại với tri thức</span>
+    </a>
+
+    <!-- Nút mở menu trên màn hình nhỏ -->
+    <button
+      type="button"
+      class="mobile-menu-btn"
+      id="mobileMenuBtn"
+      aria-label="Mở menu"
+      aria-expanded="false"
+    >
+      ☰
+    </button>
+
+    <!-- Lớp phủ phía sau menu -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <!-- Menu điều hướng -->
+    <nav class="nav" id="mainNav" aria-label="Menu chính">
+
+      <div class="mobile-menu-header">
+        <span>MENU BOOKBACK</span>
+        <button
+          type="button"
+          class="close-menu-btn"
+          id="closeMenuBtn"
+          aria-label="Đóng menu"
+        >
+          ×
+        </button>
       </div>
+
+      <a href="index.html" class="nav-link active">Trang chủ</a>
+      <a href="pages/about.html" class="nav-link">Giới thiệu</a>
+      <a href="pages/books.html" class="nav-link">Danh mục sách</a>
+      <a href="pages/calculator.html" class="nav-link">Công cụ tính</a>
+      <a href="pages/contact.html" class="nav-link">Liên hệ</a>
+
+    </nav>
+
+  </div>
+</div>
+
     </header>
 
     <main>
@@ -383,7 +417,24 @@
               <span class="footer-icon" aria-hidden="true">@</span>
               <a href="mailto:27a4043350@hvnh.edu.vn">27a4043350@hvnh.edu.vn</a>
             </li>
-            <li><a href="#top">Quay về đầu trang</a></li>
+            <li><a href="#top"
+                  class="back-to-top"
+                  aria-label="Quay về đầu trang"
+                  title="Quay về đầu trang">
+                  <svg xmlns="http://www.w3.org/2000/svg"
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round">
+                    <path d="M12 19V5"></path>
+                    <path d="M5 12L12 5L19 12"></path>
+                  </svg>
+                </a>
+              </li>
           </ul>
 
           <div class="footer-social">
@@ -489,5 +540,7 @@
     <script src="assets/js/home-featured.js" defer></script>
     <script src="assets/js/home-bestseller.js" defer></script>
     <script src="assets/js/home-reviews.js" defer></script>
+    <script src="assets/js/account-state.js" defer></script>
+    <script src="assets/js/mobile-menu.js" defer></script>
   </body>
 </html>

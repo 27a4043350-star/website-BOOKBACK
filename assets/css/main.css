@@ -1161,3 +1161,140 @@ h4 { font-size: 1.15rem; }
         padding: 16px;
     }
 }
+
+/* Tên tài khoản trên thanh tiện ích */
+.top-bar .header-account-link {
+  color: var(--gold);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.top-bar .header-account-link:hover {
+  color: var(--gold-light, var(--gold));
+  text-decoration: underline;
+}
+
+.top-bar .header-logout {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.top-bar .header-logout:hover {
+  color: var(--gold);
+}
+
+
+/* Nút hamburger và nút đóng: mặc định ẩn */
+.mobile-menu-btn,
+.mobile-menu-header {
+  display: none;
+}
+
+/* Lớp phủ phía sau menu */
+.menu-overlay {
+  display: none;
+}
+
+/* TABLET VÀ MOBILE */
+@media (max-width: 991px) {
+
+  .header-inner {
+    position: relative;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  /* Hiện nút hamburger */
+  .mobile-menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    background: var(--forest);
+    color: var(--gold);
+    font-size: 1.5rem;
+    cursor: pointer;
+    order: 2;
+  }
+
+  /* Menu trượt từ bên trái */
+  .header-main .nav {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 300px;
+    max-width: 85%;
+    height: 100vh;
+    background: var(--white);
+    z-index: 1002;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    gap: 0;
+
+    padding: 0 18px 24px;
+    overflow-y: auto;
+
+    transition: left 0.3s ease;
+  }
+
+  .header-main .nav.open {
+    left: 0;
+  }
+
+  /* Phần đầu menu */
+  .mobile-menu-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 0;
+    margin-bottom: 10px;
+    color: var(--gold);
+    font-weight: 700;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .close-menu-btn {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: var(--forest);
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+
+  .header-main .nav-link {
+    display: block;
+    width: 100%;
+    padding: 14px 10px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* Lớp phủ */
+  .menu-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 1001;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .menu-overlay.open {
+    opacity: 1;
+    visibility: visible;
+  }
+}

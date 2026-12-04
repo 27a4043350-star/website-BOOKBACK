@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (slides.length === 0) return;
     // Vị trí banner đang hiển thị
     let currentIndex = 0;
-    // Thời gian tự động chuyển banner: 10 giây
+    // Thời gian tự động chuyển banner: 3 giây
     const slideInterval = 3000;
 
     // Biến quản lý bộ đếm thời gian

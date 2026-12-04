@@ -361,8 +361,8 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 
 /* Responsive */
 @media (max-width: 760px) {
-    .header-inner { flex-wrap: wrap; justify-content: center; gap: 8px 20px; padding-top: 8px; padding-bottom: 8px; }
-    .nav { justify-content: center; flex-wrap: wrap; gap: 8px 16px; }
+    .header-inner { flex-wrap: nowrap; justify-content: space-between; gap: 12px; padding-top: 8px; padding-bottom: 8px; }
+    .nav { justify-content: flex-start; }
 }
 @media (max-width: 480px) {
     .calculator-form { padding: 20px 16px; }

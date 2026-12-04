@@ -25,20 +25,54 @@
             </div>
         </div>
         <div class="header-main">
-            <div class="container header-inner">
-                <a href="../../index.html" class="logo-block">
-                    <span class="logo-text">BOOKBACK</span>
-                    <span class="logo-slogan">Sách cũ – Quay trở lại với tri thức</span>
-                </a>
-                <nav class="nav" aria-label="Menu chính">
-                    <a href="../../index.html" class="nav-link">Trang chủ</a>
-                    <a href="../about.html" class="nav-link">Giới thiệu</a>
-                    <a href="../books.html" class="nav-link">Danh mục sách</a>
-                    <a href="../calculator.html" class="nav-link">Công cụ tính</a>
-                    <a href="../contact.html" class="nav-link">Thu mua sách</a>
-                </nav>
-            </div>
-        </div>
+            
+<div class="header-main">
+  <div class="container header-inner">
+
+    <a href="../../index.html" class="logo-block">
+      <span class="logo-text">BOOKBACK</span>
+      <span class="logo-slogan">
+        Sách cũ – Quay trở lại với tri thức
+      </span>
+    </a>
+
+    <button
+      type="button"
+      class="mobile-menu-btn"
+      id="mobileMenuBtn"
+      aria-label="Mở menu"
+      aria-expanded="false"
+    >
+      ☰
+    </button>
+
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <nav class="nav" id="mainNav" aria-label="Menu chính">
+
+      <div class="mobile-menu-header">
+        <span>MENU BOOKBACK</span>
+        <button
+          type="button"
+          class="close-menu-btn"
+          id="closeMenuBtn"
+          aria-label="Đóng menu"
+        >
+          ×
+        </button>
+      </div>
+
+      <a href="../../index.html" class="nav-link">Trang chủ</a>
+      <a href="../about.html" class="nav-link">Giới thiệu</a>
+      <a href="../books.html" class="nav-link">Danh mục sách</a>
+      <a href="../calculator.html" class="nav-link">Công cụ tính</a>
+      <a href="../contact.html" class="nav-link">Liên hệ</a>
+
+    </nav>
+
+  </div>
+</div>
+
     </header>
 
     <main class="guide-page">
@@ -224,5 +258,6 @@
     <script src="../../assets/js/footer.js"></script>
     <script src="../../assets/js/theme.js" defer></script>
     <script src="../../assets/js/account-state.js" defer></script>
+    <script src="../../assets/js/mobile-menu.js" defer></script>
 </body>
 </html>

@@ -90,7 +90,7 @@ function displayBooks(list) {
                 <div class="book-card-content">
 
                     <!-- Tên sách -->
-                    <h3 title="${book.title}">${book.title}</h3>
+                    <div class="book-title-wrap" data-full-title="${book.title}"><h3>${book.title}</h3></div>
 
                     <!-- Giá sách -->
                     <div class="book-price">

@@ -344,7 +344,9 @@
 /* Khung ảnh sách */
 #book-list .book-image-wrapper {
     width: 100%;
-    height: 260px;
+    aspect-ratio: 3 / 4;
+    padding: 10px;
+    box-sizing: border-box;
 
     display: flex;
     align-items: center;
@@ -353,8 +355,8 @@
     position: relative;
     overflow: hidden;
 
-    background-color: #fff;
-    border-radius: 8px;
+    background-color: #ffffff;
+    border-radius: 10px;
 }
 
 /* Ảnh sách */
@@ -443,6 +445,47 @@
 .book-card-content .btn {
     margin-top: auto;
     align-self: center;
+}
+
+/* Khung tên sách */
+#book-list .book-title-wrap {
+    position: relative;
+    height: 72px;
+    z-index: 1;
+}
+
+/* Khi di chuột vào tên sách */
+#book-list .book-title-wrap:hover {
+    z-index: 100;
+}
+
+/* Ô hiển thị tên đầy đủ */
+#book-list .book-title-wrap:hover::after {
+    content: attr(data-full-title);
+
+    position: absolute;
+    top: 100%;
+    left: 0;
+
+    width: 280px;
+    padding: 12px;
+
+    background: #ffffff;
+    color: #294535;
+
+    border: 1px solid #ddd;
+    border-radius: 8px;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+
+    font-size: 15px;
+    font-weight: normal;
+    line-height: 1.5;
+
+    white-space: normal;
+    overflow-wrap: break-word;
+
+    display: block;
 }
 
 /* ================= KHUNG MỖI CUỐN SÁCH Ở SÁCH LIÊN QUAN ================= */

@@ -3,11 +3,11 @@ const bestSellerContainer =
 
 // 5 cuốn sách được lựa chọn tạm thời, nếu sau muốn thay đổi thì sửa mã sách là dc
 const bestSellerBookIds = [
-    "NK009",
-    "N003",
-    "L007",
-    "KT010",
-    "TC011"
+    "NK001",
+    "NK005",
+    "L006",
+    "KT004",
+    "TC009"
 ];
 
 // Định dạng giá tiền

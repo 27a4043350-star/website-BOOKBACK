@@ -559,10 +559,10 @@
 }
 
 
-/* SÁCH NỔI BẬT - TRANG CHỦ BOOKBACK */
+/* SÁCH NỔI BẬT VÀ SÁCH BÁN CHẠY - TRANG CHỦ */
 
 /* Bố cục 5 cuốn sách trên một hàng */
-#homeFeaturedBooks {
+.home-book-grid {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 22px;
@@ -571,7 +571,7 @@
 }
 
 /* Khung từng cuốn sách */
-#homeFeaturedBooks .book-card {
+.home-book-grid .book-card {
     width: 100%;
     min-width: 0;
     height: 100%;
@@ -589,13 +589,13 @@
                 box-shadow 0.25s ease;
 }
 
-#homeFeaturedBooks .book-card:hover {
+.home-book-grid .book-card:hover {
     transform: translateY(-5px);
     box-shadow: var(--shadow-md);
 }
 
 /* Khung ảnh bìa */
-#homeFeaturedBooks .book-image-wrapper {
+.home-book-grid .book-image-wrapper {
     position: relative;
     display: flex;
     justify-content: center;
@@ -607,10 +607,10 @@
     overflow: hidden;
     box-sizing: border-box;
 
-    background: var(--card);
+    background: #ffffff;
 }
 
-/* Ảnh bìa */
+/* Ảnh Sách nổi bật */
 #homeFeaturedBooks .book-image-wrapper img {
     width: 100%;
     height: 100%;
@@ -619,24 +619,17 @@
     display: block;
 }
 
-/* Tag giảm giá */
-#homeFeaturedBooks .book-discount {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    z-index: 2;
-
-    padding: 5px 9px;
-    background: #e84b45;
-    color: #fff;
-
-    font-size: 12px;
-    font-weight: 700;
-    border-radius: 4px;
+/* Ảnh Sách bán chạy */
+#homeBestSellerBooks .book-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
 }
 
 /* Tag tình trạng sách */
-#homeFeaturedBooks .book-condition {
+.home-book-grid .book-condition {
     position: absolute;
     top: 10px;
     left: 10px;
@@ -649,7 +642,7 @@
 }
 
 /* Phần thông tin sách */
-#homeFeaturedBooks .book-card-content {
+.home-book-grid .book-card-content {
     display: flex;
     flex-direction: column;
     flex: 1;
@@ -657,7 +650,7 @@
 }
 
 /* Tên sách */
-#homeFeaturedBooks .book-card-content h3 {
+.home-book-grid .book-card-content h3 {
     height: 50px;
     margin: 0 0 12px;
 
@@ -668,12 +661,10 @@
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
-    line-clamp: 2;
 }
 
 /* Giá sách */
-#homeFeaturedBooks .book-card-content .book-price {
-    height: auto;
+.home-book-grid .book-card-content .book-price {
     min-height: 48px;
     margin: 8px 0 14px;
 
@@ -685,17 +676,17 @@
 }
 
 /* Giá gốc */
-#homeFeaturedBooks .old-price {
+.home-book-grid .old-price {
     font-size: 13px;
 }
 
 /* Giá bán */
-#homeFeaturedBooks .new-price {
+.home-book-grid .new-price {
     font-size: 17px;
 }
 
 /* Nút xem chi tiết */
-#homeFeaturedBooks .book-card-content .btn {
+.home-book-grid .book-card-content .btn {
     width: 100%;
     margin-top: auto;
     align-self: stretch;
@@ -705,7 +696,7 @@
 
 /* Máy tính bảng */
 @media (max-width: 992px) {
-    #homeFeaturedBooks {
+    .home-book-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 18px;
     }
@@ -713,34 +704,26 @@
 
 /* Điện thoại */
 @media (max-width: 576px) {
-    #homeFeaturedBooks {
+    .home-book-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
     }
 
-    #homeFeaturedBooks .book-image-wrapper {
+    .home-book-grid .book-image-wrapper {
         height: 210px;
     }
 
-    #homeFeaturedBooks .book-card-content {
+    .home-book-grid .book-card-content {
         padding: 10px;
     }
 
-    #homeFeaturedBooks .book-card-content h3 {
+    .home-book-grid .book-card-content h3 {
         font-size: 13px;
     }
 
-    #homeFeaturedBooks .new-price {
+    .home-book-grid .new-price {
         font-size: 15px;
     }
-}
-
-#homeBestSellerBooks .book-condition {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    right: auto;
-    z-index: 2;
 }
 
 /* Danh mục sách và bộ tìm kiếm trong chế độ tối */

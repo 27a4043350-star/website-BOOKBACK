@@ -18,10 +18,18 @@ function renderFeaturedBooks() {
         return;
     }
 
-    // Lấy 5 cuốn sách đang bán đầu tiên
-    const featuredBooks = bookData
-        .filter(book => book.status === "Đang bán")
-        .slice(0, 5);
+    // 5 cuốn sách nổi bật được lựa chọn
+    const featuredBookIds = [
+        "B001",
+        "B002",
+        "B003",
+        "B004",
+        "B008"
+    ];
+
+    const featuredBooks = featuredBookIds
+        .map(id => bookData.find(book => book.id === id))
+        .filter(book => book && book.status === "Đang bán");
 
     featuredContainer.innerHTML = "";
 

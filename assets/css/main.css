@@ -355,6 +355,16 @@ h4 { font-size: 1.15rem; }
   margin-left: 4px;
 }
 
+.cart-count-bump {
+  animation: cart-count-bump 320ms ease-out;
+}
+
+@keyframes cart-count-bump {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.45); }
+  100% { transform: scale(1); }
+}
+
 .header-main {
   padding: 14px 0;
   background: var(--white);

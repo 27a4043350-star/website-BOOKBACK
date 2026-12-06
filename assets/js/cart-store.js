@@ -144,11 +144,18 @@
     const count = String(
       list.reduce((total, item) => total + item.quantity, 0),
     );
+
     document
       .querySelectorAll(".cart-count, [data-cart-item-count]")
       .forEach((element) => {
         if (element.textContent !== count) {
           element.textContent = count;
+          element.classList.remove("cart-count-bump");
+          void element.offsetWidth;
+          element.classList.add("cart-count-bump");
+          window.setTimeout(() => {
+            element.classList.remove("cart-count-bump");
+          }, 320);
         }
       });
   }
@@ -170,11 +177,11 @@
   }
 
   function observeTopBar() {
-    const topBar = document.querySelector(".top-bar");
+    const topBar = document.querySelector(".top-bar") || document.body;
     if (!topBar || typeof MutationObserver === "undefined") {
       return;
     }
-    const observer = new MutationObserver(syncCartCount);
+    const observer = new MutationObserver(() => syncCartCount());
     observer.observe(topBar, { childList: true, subtree: true });
   }
 

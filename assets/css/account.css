@@ -1,3 +1,4 @@
+
 .account-page {
   min-height: 600px;
   padding: 40px 0 64px;
@@ -417,4 +418,9 @@
   .account-top-logout {
     margin-left: 8px;
   }
+}
+
+/* Ẩn nút quay về đầu trang riêng trên trang tài khoản */
+.account-page-body .back-to-top {
+  display: none !important;
 }

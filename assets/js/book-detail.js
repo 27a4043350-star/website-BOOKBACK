@@ -94,37 +94,42 @@ if (selectedBook) {
                     ${selectedBook.description}
                 </p>
 
-                <label for="quantity">
-                    Số lượng:
-                </label>
+                <div class="quantity-selector">
+                    <span class="quantity-label">Số lượng</span>
+                    <div class="quantity-stepper">
+                        <button type="button" id="quantity-decrease" aria-label="Giảm số lượng">−</button>
+                        <input
+                            type="number"
+                            id="quantity"
+                            value="1"
+                            min="1"
+                            max="99"
+                            inputmode="numeric"
+                            aria-label="Số lượng sách"
+                        >
+                        <button type="button" id="quantity-increase" aria-label="Tăng số lượng">+</button>
+                    </div>
+                </div>
 
-                <input
-                    type="number"
-                    id="quantity"
-                    value="1"
-                    min="1"
-                    max="99"
-                >
+                <div class="book-detail-actions">
+                    <button
+                        type="button"
+                        class="btn btn-outline-success"
+                        id="add-to-cart">
 
-                <br><br>
+                        Thêm vào giỏ hàng
 
-                <button
-                    type="button"
-                    class="btn btn-outline-success"
-                    id="add-to-cart">
+                    </button>
 
-                    Thêm vào giỏ hàng
+                    <button
+                        type="button"
+                        class="btn btn-success"
+                        id="buy-now">
 
-                </button>
+                        Mua ngay
 
-                <button
-                    type="button"
-                    class="btn btn-success"
-                    id="buy-now">
-
-                    Mua ngay
-
-                </button>
+                    </button>
+                </div>
 
                 <hr>
 
@@ -263,97 +268,85 @@ prevButton.addEventListener("click", function() {
 
 
 // CHỨC NĂNG THÊM VÀO GIỎ HÀNG
-
 function addToCart(goToCart) {
+    const quantityInput = document.getElementById("quantity");
+    const cartMessage = document.getElementById("cart-message");
 
-    const quantity = Number(
-        document.getElementById("quantity").value
-    );
+    if (!quantityInput) {
+        return;
+    }
+
+    const quantity = Number(quantityInput.value);
 
     if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99) {
-
-        alert("Vui lòng nhập số lượng từ 1 đến 99!");
-
+        cartMessage.textContent = "Vui lòng nhập số lượng từ 1 đến 99!";
         return;
-
     }
 
+    if (!window.BookbackCart) {
+        cartMessage.textContent = "Không thể mở giỏ hàng. Vui lòng tải lại trang.";
+        return;
+    }
 
-    // Lấy giỏ hàng hiện tại từ trình duyệt
-
-    let cart = JSON.parse(
-        localStorage.getItem("bookbackCart") || "[]"
-    );
-
-
-    // Kiểm tra sách đã có trong giỏ hàng chưa
-
-    const existingBook = cart.find(function(item) {
-
-        return item.id === selectedBook.id;
-
-    });
-
-
-    if (existingBook) {
-
-        existingBook.quantity += quantity;
-
-    } else {
-
-        cart.push({
-
+    try {
+        const items = window.BookbackCart.addItem({
             id: selectedBook.id,
-
-            name: selectedBook.name,
-
-            price: selectedBook.price,
-
+            title: selectedBook.title,
+            name: selectedBook.title,
+            description: selectedBook.description,
+            thumb: selectedBook.name || selectedBook.id,
             image: selectedBook.image,
-
-            quantity: quantity
-
+            price: selectedBook.price,
+            quantity,
+            stock: 99
         });
 
+        window.BookbackCart.updateCount(items);
+        cartMessage.textContent = "Đã thêm sách vào giỏ hàng!";
+
+        if (goToCart) {
+            window.location.href = "cart.html";
+        }
+    } catch (error) {
+        cartMessage.textContent = error?.message || "Không thể thêm sách vào giỏ hàng.";
     }
-
-
-    // Lưu giỏ hàng
-
-    localStorage.setItem(
-        "bookbackCart",
-        JSON.stringify(cart)
-    );
-
-
-    // Thông báo
-
-    document.getElementById("cart-message").textContent =
-        "Đã thêm sách vào giỏ hàng!";
-
-
-    // Nếu bấm Mua ngay thì chuyển đến trang giỏ hàng
-
-    if (goToCart) {
-
-        window.location.href = "cart.html";
-
-    }
-
 }
 
+const addToCartButton = document.getElementById("add-to-cart");
+const buyNowButton = document.getElementById("buy-now");
 
-// GẮN SỰ KIỆN CHO HAI NÚT
-
-document.getElementById("add-to-cart").addEventListener("click", function() {
-
+addToCartButton?.addEventListener("click", function() {
     addToCart(false);
-
 });
 
-
-document.getElementById("buy-now").addEventListener("click", function() {
-
+buyNowButton?.addEventListener("click", function() {
     addToCart(true);
-
 });
+
+
+const quantityInput = document.getElementById("quantity");
+const decreaseButton = document.getElementById("quantity-decrease");
+const increaseButton = document.getElementById("quantity-increase");
+
+function clampQuantity() {
+    if (!quantityInput) return;
+    let quantity = Number(quantityInput.value);
+    if (!Number.isFinite(quantity)) quantity = 1;
+    quantity = Math.min(99, Math.max(1, Math.trunc(quantity)));
+    quantityInput.value = String(quantity);
+}
+
+clampQuantity();
+
+decreaseButton?.addEventListener("click", () => {
+    if (!quantityInput) return;
+    quantityInput.value = String(Math.max(1, (Number(quantityInput.value) || 1) - 1));
+});
+
+increaseButton?.addEventListener("click", () => {
+    if (!quantityInput) return;
+    quantityInput.value = String(Math.min(99, (Number(quantityInput.value) || 1) + 1));
+});
+
+quantityInput?.addEventListener("change", clampQuantity);
+quantityInput?.addEventListener("blur", clampQuantity);

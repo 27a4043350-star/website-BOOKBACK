@@ -221,25 +221,25 @@
 /* Hai mức giá */
 .book-price {
     display: flex;
-    align-items: center;
-    gap: 10px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
     margin: 12px 0;
 }
 
-/* Giá cũ */
+/* Giá gốc ở trên */
 .old-price {
     color: #999;
     text-decoration: line-through;
-    font-size: 14px;
+    font-size: 15px;
 }
 
-/* Giá mới */
+/* Giá giảm ở dưới */
 .new-price {
     color: #e53935;
-    font-size: 19px;
+    font-size: 23px;
     font-weight: bold;
 }
-
 
 
 /* KHUNG SẢN PHẨM LIÊN QUAN */
@@ -326,31 +326,59 @@
 /* ================= KHUNG MỖI CUỐN SÁCH Ở DANH SÁCH SÁCH================= */
 
 /* Khung ngoài của sách */
-.book-card {
+#book-list .book-card {
+    width: 100%;
     height: 100%;
     display: flex;
     flex-direction: column;
+
+    background-color: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 13px;
+    padding: 12px;
+
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    transition: all 0.3s ease;
 }
 
 /* Khung ảnh sách */
-.book-image-wrapper {
+#book-list .book-image-wrapper {
     width: 100%;
-    height: 280px;
-    position: relative;
+    height: 260px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
+    position: relative;
     overflow: hidden;
-    background-color: var(--card);
+
+    background-color: #fff;
+    border-radius: 8px;
 }
 
 /* Ảnh sách */
-.book-image-wrapper img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    display: block;
+#book-list .book-image-wrapper img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+    transition: transform 0.4s ease;
+}
+
+/* HIỆU ỨNG KHI DI CHUỘT VÀO SÁCH */
+
+#book-list .book-card:hover {
+    transform: translateY(-5px);
+    border-color: #2864ff;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
+}
+
+/* Ảnh sách phóng to nhẹ */
+#book-list .book-card:hover .book-image-wrapper img {
+    transform: scale(1.04);
 }
 
 .book-cover-placeholder {
@@ -372,24 +400,49 @@
 }
 
 /* Tên sách */
-.book-card-content h3 {
-    font-size: 18px;
-    height: 50px;
+#book-list .book-card-content h3 {
+    font-size: 17px;
+    line-height: 1.4;
+
+    height: 48px;
+    min-height: 48px;
+
     overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
 }
 
 /* Khung giá */
-.book-card-content .book-price {
-    height: 60px;
+#book-list .book-card-content .book-price {
+    min-height: 55px;
+    height: auto;
+
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+
+    gap: 2px;
+    margin: 5px 0;
 }
 
+/* Giá gốc */
+#book-list .old-price {
+    font-size: 14px;
+    color: #999;
+}
+
+/* Giá giảm */
+#book-list .new-price {
+    font-size: 23px;
+    color: #e53935;
+    font-weight: bold;
+}
 /* Nút xem chi tiết */
 .book-card-content .btn {
     margin-top: auto;
-    align-self: flex-start;
+    align-self: center;
 }
 
 /* ================= KHUNG MỖI CUỐN SÁCH Ở SÁCH LIÊN QUAN ================= */

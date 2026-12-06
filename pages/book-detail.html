@@ -1,37 +1,39 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Chi tiết sách - BOOKBACK</title>
     <!-- Kết nối Bootstrap 4 -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="../assets/css/sang.css">
-    <link rel="stylesheet" href="../assets/css/main.css">
-</head>
-<body>
-      <!-- MENU ĐIỀU HƯỚNG -->
-    
-<header class="site-header">
-  <!-- Thanh tiện ích trên cùng -->
-  <div class="top-bar">
-    <div class="container top-bar-inner">
-      <div class="top-left">
-        <a href="../pages/login.html">Đăng nhập</a>
-        <span class="sep">|</span>
-        <a href="../pages/register.html">Đăng ký</a>
-      </div>
-      <div class="top-right">
-        
-        <a href="cart.html" class="top-cart">
-          Giỏ hàng <span class="cart-count">0</span> sản phẩm
-        </a>
-      </div>
-    </div>
-  </div>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
+    />
+    <link rel="stylesheet" href="../assets/css/sang.css" />
+    <link rel="stylesheet" href="../assets/css/main.css" />
+  </head>
+  <body>
+    <!-- MENU ĐIỀU HƯỚNG -->
 
-  <!-- HEADER CHÍNH -->
-  <div class="header-main">
+    <header class="site-header">
+      <!-- Thanh tiện ích trên cùng -->
+      <div class="top-bar">
+        <div class="container top-bar-inner">
+          <div class="top-left">
+            <a href="../pages/login.html">Đăng nhập</a>
+            <span class="sep">|</span>
+            <a href="../pages/register.html">Đăng ký</a>
+          </div>
+          <div class="top-right">
+            <a href="cart.html" class="top-cart">
+              Giỏ hàng <span class="cart-count">0</span> sản phẩm
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- HEADER CHÍNH -->
+      <div class="header-main">
         <div class="container header-inner">
           <a href="../index.html" class="logo-block">
             <span class="logo-text">BOOKBACK</span>
@@ -52,7 +54,6 @@
 
           <!-- Menu điều hướng -->
           <nav class="nav" id="mainNav" aria-label="Menu chính">
-
             <div class="mobile-menu-header">
               <span>MENU BOOKBACK</span>
               <button
@@ -70,147 +71,185 @@
             <a href="books.html" class="nav-link">Danh mục sách</a>
             <a href="calculator.html" class="nav-link">Công cụ tính</a>
             <a href="contact.html" class="nav-link">Liên hệ</a>
-
           </nav>
         </div>
       </div>
-</header>
-
+    </header>
 
     <!-- TIÊU ĐỀ TRANG -->
-    
-<section class="book-detail-heading">
-    <h1>Chi tiết sách</h1>
-    <p>Khám phá thông tin và lựa chọn cuốn sách phù hợp với bạn</p>
-</section>
-<!-- KHU VỰC CHI TIẾT SÁCH -->
 
-<div class="container mt-4 mb-5">
+    <section class="book-detail-heading">
+      <h1>Chi tiết sách</h1>
+      <p>Khám phá thông tin và lựa chọn cuốn sách phù hợp với bạn</p>
+    </section>
+    <!-- KHU VỰC CHI TIẾT SÁCH -->
 
-    <!-- Thông tin cuốn sách được chọn -->
-    <div id="book-detail-content">
+    <div class="container mt-4 mb-5">
+      <!-- Thông tin cuốn sách được chọn -->
+      <div id="book-detail-content"></div>
 
+      <!-- Sách liên quan -->
+      <hr />
+
+      <h2>Sản phẩm liên quan</h2>
+
+      <div class="row" id="related-books"></div>
     </div>
-
-    <!-- Sách liên quan -->
-    <hr>
-
-    <h2>Sản phẩm liên quan</h2>
-
-    <div class="row" id="related-books">
-
-    </div>
-</div>
-<!-- FOOTER -->
-<footer class="site-footer">
-    <div class="container footer-main">
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container footer-main">
         <!-- Cột Thông tin liên hệ -->
         <div class="footer-col footer-brand">
-        <a href="../index.html" class="footer-logo">
+          <a href="../index.html" class="footer-logo">
             <span class="footer-logo-text">BOOKBACK</span>
-        </a>
-        <p class="footer-slogan">Sách cũ – Quay trở lại với tri thức</p>
+          </a>
+          <p class="footer-slogan">Sách cũ – Quay trở lại với tri thức</p>
 
-        <ul class="footer-contact">
+          <ul class="footer-contact">
             <li>
-            <span class="footer-icon" aria-hidden="true">📍</span>
-            <span>12 Chùa Bộc, Đống Đa, Hà Nội</span>
+              <span class="footer-icon" aria-hidden="true">📍</span>
+              <span>12 Chùa Bộc, Đống Đa, Hà Nội</span>
             </li>
             <li>
-            <span class="footer-icon" aria-hidden="true">📞</span>
-            <div>
+              <span class="footer-icon" aria-hidden="true">📞</span>
+              <div>
                 <a href="tel:0969990579">0969990579</a>
-            </div>
+              </div>
             </li>
             <li>
-            <span class="footer-icon" aria-hidden="true">@</span>
-            <a href="mailto:27a4043350@hvnh.edu.vn">27a4043350@hvnh.edu.vn</a>
+              <span class="footer-icon" aria-hidden="true">@</span>
+              <a href="mailto:27a4043350@hvnh.edu.vn">27a4043350@hvnh.edu.vn</a>
             </li>
-            <li><a href="#top"
-   class="back-to-top"
-   aria-label="Quay về đầu trang"
-   title="Quay về đầu trang">
-  <svg xmlns="http://www.w3.org/2000/svg"
-       width="22"
-       height="22"
-       viewBox="0 0 24 24"
-       fill="none"
-       stroke="currentColor"
-       stroke-width="2.5"
-       stroke-linecap="round"
-       stroke-linejoin="round">
-    <path d="M12 19V5"></path>
-    <path d="M5 12L12 5L19 12"></path>
-  </svg>
-</a></li>
-        </ul>
+            <li>
+              <a
+                href="#top"
+                class="back-to-top"
+                aria-label="Quay về đầu trang"
+                title="Quay về đầu trang"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 19V5"></path>
+                  <path d="M5 12L12 5L19 12"></path>
+                </svg>
+              </a>
+            </li>
+          </ul>
 
-        <!-- Mạng xã hội -->
-        <div class="footer-social">
-            <a href="https://www.facebook.com/share/1A5s3pSn68/?mibextid=wwXIfr" class="social-btn" aria-label="Facebook" title="Facebook">fb</a>
-            <a href="https://www.instagram.com/bookback.hvnh?xtok=MW96bnNyeTF0a3M5ZQ%3D%3D&utm_source=qr" class="social-btn" aria-label="Instagram" title="Instagram">ig</a>
+          <!-- Mạng xã hội -->
+          <div class="footer-social">
+            <a
+              href="https://www.facebook.com/share/1A5s3pSn68/?mibextid=wwXIfr"
+              class="social-btn"
+              aria-label="Facebook"
+              title="Facebook"
+              >fb</a
+            >
+            <a
+              href="https://www.instagram.com/bookback.hvnh?xtok=MW96bnNyeTF0a3M5ZQ%3D%3D&utm_source=qr"
+              class="social-btn"
+              aria-label="Instagram"
+              title="Instagram"
+              >ig</a
+            >
+          </div>
         </div>
-        </div>
-        
+
         <!-- Cột Tiện ích người dùng -->
         <div class="footer-col">
-        <h4 class="footer-title">Tiện ích</h4>
-        <ul class="footer-links">
+          <h4 class="footer-title">Tiện ích</h4>
+          <ul class="footer-links">
             <li><a href="login.html">Đăng nhập</a></li>
             <li><a href="register.html">Đăng ký</a></li>
             <li><a href="cart.html">Giỏ hàng của bạn</a></li>
             <li><a href="calculator.html">Công cụ tính giá sách</a></li>
-        </ul>
+          </ul>
         </div>
 
         <!-- Cột Menu điều hướng phụ -->
         <div class="footer-col">
-        <h4 class="footer-title">Menu</h4>
-        <ul class="footer-links">
+          <h4 class="footer-title">Menu</h4>
+          <ul class="footer-links">
             <li><a href="index.html">Trang chủ</a></li>
             <li><a href="about.html">Giới thiệu</a></li>
             <li><a href="books.html">Danh mục sách</a></li>
             <li><a href="contact.html">Liên hệ</a></li>
-        </ul>
+          </ul>
         </div>
 
         <!-- Cột Chính sách -->
         <div class="footer-col">
-        <h4 class="footer-title">Chính sách</h4>
-        <ul class="footer-links">
-            <li><a href="Chinh-sach/chinh-sach-bao-mat.html">Chính sách bảo mật dữ liệu</a></li>
-            <li><a href="Chinh-sach/chinh-sach-thanh-toan.html">Chính sách bảo mật thanh toán</a></li>
-            <li><a href="Chinh-sach/chinh-sach-doi-tra.html">Chính sách đổi trả sản phẩm</a></li>
-            <li><a href="Chinh-sach/chinh-sach-giao-hang.html">Chính sách giao hàng</a></li>
-        </ul>
+          <h4 class="footer-title">Chính sách</h4>
+          <ul class="footer-links">
+            <li>
+              <a href="Chinh-sach/chinh-sach-bao-mat.html"
+                >Chính sách bảo mật dữ liệu</a
+              >
+            </li>
+            <li>
+              <a href="Chinh-sach/chinh-sach-thanh-toan.html"
+                >Chính sách bảo mật thanh toán</a
+              >
+            </li>
+            <li>
+              <a href="Chinh-sach/chinh-sach-doi-tra.html"
+                >Chính sách đổi trả sản phẩm</a
+              >
+            </li>
+            <li>
+              <a href="Chinh-sach/chinh-sach-giao-hang.html"
+                >Chính sách giao hàng</a
+              >
+            </li>
+          </ul>
         </div>
 
         <!-- Cột Hướng dẫn -->
         <div class="footer-col">
-        <h4 class="footer-title">Hướng dẫn</h4>
-        <ul class="footer-links">
-            <li><a href="Huong-dan/huong-dan-mua-hang.html">Hướng dẫn mua hàng</a></li>
-            <li><a href="Huong-dan/huong-dan-thanh-toan.html">Hướng dẫn thanh toán</a></li>
-            <li><a href="Huong-dan/dieu-khoan-dich-vu.html">Điều khoản dịch vụ</a></li>
+          <h4 class="footer-title">Hướng dẫn</h4>
+          <ul class="footer-links">
+            <li>
+              <a href="Huong-dan/huong-dan-mua-hang.html">Hướng dẫn mua hàng</a>
+            </li>
+            <li>
+              <a href="Huong-dan/huong-dan-thanh-toan.html"
+                >Hướng dẫn thanh toán</a
+              >
+            </li>
+            <li>
+              <a href="Huong-dan/dieu-khoan-dich-vu.html">Điều khoản dịch vụ</a>
+            </li>
             <li><a href="contact.html">Gửi yêu cầu hỗ trợ</a></li>
-        </ul>
+          </ul>
         </div>
-
-    </div>
-    <!-- Thanh bản quyền -->
-    <div class="footer-bottom">
+      </div>
+      <!-- Thanh bản quyền -->
+      <div class="footer-bottom">
         <div class="container footer-bottom-inner">
-        <p>2026 <strong>BOOKBACK</strong> – Nhóm 7 TKWEB. Website mua bán sách cũ dành cho sinh viên Học viện Ngân hàng.</p>
+          <p>
+            2026 <strong>BOOKBACK</strong> – Nhóm 7 TKWEB. Website mua bán sách
+            cũ dành cho sinh viên Học viện Ngân hàng.
+          </p>
         </div>
-    </div>
-</footer>
-<script src="../assets/js/book-data.js" defer></script>
-<script src="../assets/js/book-detail.js" defer></script>
-<script src="../assets/js/chatbot.js" defer></script>
-<script src="../assets/js/cart-store.js" defer></script>
-<script src="../assets/js/product-cart.js" defer></script>
-<script src="../assets/js/theme.js" defer></script>
-<script src="../assets/js/account-state.js" defer></script>
-<script src="../assets/js/mobile-menu.js" defer></script>
-</body>
+      </div>
+    </footer>
+    <script src="../assets/js/book-data.js" defer></script>
+    <script src="../assets/js/book-detail.js" defer></script>
+    <script src="../assets/js/chatbot.js" defer></script>
+    <script src="../assets/js/cart-store.js" defer></script>
+    <script src="../assets/js/product-cart.js" defer></script>
+    <script src="../assets/js/theme.js" defer></script>
+    <script src="../assets/js/account-state.js" defer></script>
+    <script src="../assets/js/mobile-menu.js" defer></script>
+    <script src="../assets/js/cart-store.js" defer></script>
+  </body>
 </html>

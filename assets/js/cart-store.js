@@ -95,6 +95,7 @@
     }
 
     window.localStorage.setItem(storageKey, JSON.stringify(normalized));
+    updateCount(normalized);
     window.dispatchEvent(new CustomEvent("bookback:cart-changed"));
   }
 
@@ -139,12 +140,42 @@
   }
 
   function updateCount(items) {
-    const count = items.reduce((total, item) => total + item.quantity, 0);
+    const list = Array.isArray(items) ? items : read();
+    const count = String(
+      list.reduce((total, item) => total + item.quantity, 0),
+    );
     document
       .querySelectorAll(".cart-count, [data-cart-item-count]")
       .forEach((element) => {
-        element.textContent = count;
+        if (element.textContent !== count) {
+          element.textContent = count;
+        }
       });
+  }
+
+  let isSyncingCount = false;
+
+  function syncCartCount() {
+    if (isSyncingCount) {
+      return;
+    }
+    isSyncingCount = true;
+    try {
+      updateCount(read());
+    } catch (error) {
+      console.error(error);
+    } finally {
+      isSyncingCount = false;
+    }
+  }
+
+  function observeTopBar() {
+    const topBar = document.querySelector(".top-bar");
+    if (!topBar || typeof MutationObserver === "undefined") {
+      return;
+    }
+    const observer = new MutationObserver(syncCartCount);
+    observer.observe(topBar, { childList: true, subtree: true });
   }
 
   function showError(container, error) {
@@ -161,16 +192,18 @@
 
   window.addEventListener("storage", (event) => {
     if (event.key === storageKey) {
+      syncCartCount();
       window.dispatchEvent(new CustomEvent("bookback:cart-changed"));
     }
   });
 
+  window.addEventListener("bookback:cart-changed", syncCartCount);
+  window.addEventListener("load", syncCartCount);
+  window.addEventListener("pageshow", syncCartCount);
+
   document.addEventListener("DOMContentLoaded", () => {
-    try {
-      updateCount(read());
-    } catch (error) {
-      console.error(error);
-    }
+    syncCartCount();
+    observeTopBar();
   });
 
   window.BookbackCart = {

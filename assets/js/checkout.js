@@ -6,6 +6,16 @@ document.addEventListener("DOMContentLoaded", () => {
   const status = document.querySelector("[data-checkout-status]");
   const transferPanel = form?.querySelector("[data-bank-transfer]");
   const cartApi = window.BookbackCart;
+  const books =
+    typeof bookData !== "undefined" && Array.isArray(bookData) ? bookData : [];
+
+  function getBookTitle(item) {
+    const matchedBook = books.find((book) => book.id === item.id);
+    if (matchedBook?.title) return matchedBook.title;
+    if (item.title && item.title !== item.id) return item.title;
+    if (item.name && item.name !== item.id) return item.name;
+    return item.title || item.id || "Sách BOOKBACK";
+  }
 
   const voucherInput = summaryPanel?.querySelector("#voucher-code-input");
   const applyVoucherBtn = summaryPanel?.querySelector("#apply-voucher-btn");
@@ -334,6 +344,7 @@ document.addEventListener("DOMContentLoaded", () => {
       orderList.replaceChildren();
 
       items.forEach((item) => {
+        const bookTitle = getBookTitle(item);
         const row = document.createElement("div");
         row.className = "order-item";
 
@@ -341,14 +352,14 @@ document.addEventListener("DOMContentLoaded", () => {
           const image = document.createElement("img");
           image.className = "order-item-image";
           image.src = item.image;
-          image.alt = item.title;
+          image.alt = bookTitle;
           row.append(image);
         }
 
         const details = document.createElement("div");
         const title = document.createElement("div");
         title.className = "item-name";
-        title.textContent = item.title;
+        title.textContent = bookTitle;
 
         const quantity = document.createElement("div");
         quantity.className = "item-meta";
@@ -452,11 +463,11 @@ document.addEventListener("DOMContentLoaded", () => {
           address: (formData.get("address") || "").trim(),
           note: (formData.get("orderNote") || "").trim(),
         },
-        items: items.map(({ id, title, price, quantity }) => ({
-          id,
-          title,
-          price,
-          quantity,
+        items: items.map((item) => ({
+          id: item.id,
+          title: getBookTitle(item),
+          price: item.price,
+          quantity: item.quantity,
         })),
         shipping: {
           method: formData.get("shipping") || "standard",

@@ -1,3 +1,23 @@
+/* Shared site header */
+.header {
+  height: 72px;
+  background-color: var(--card);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.logo {
+  color: var(--forest);
+  font-family: var(--serif);
+  font-size: 2.25rem;
+  font-weight: 700;
+}
 
 /* ===== CHECKOUT PAGE ===== */
 body {
@@ -379,6 +399,20 @@ main {
     margin: 0 auto;
   }
 
+  .header {
+    height: auto;
+    padding: 12px 0;
+  }
+
+  .header-inner {
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  .logo {
+    font-size: 2rem;
+  }
+
   .form-panel,
   .summary-panel {
     padding: 20px 18px;
@@ -662,4 +696,126 @@ main {
 .voucher-select-btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+/* ===== CHẾ ĐỘ TỐI CHO TRANG THANH TOÁN (XANH RÊU CHỦ ĐẠO) ===== */
+:root[data-theme="dark"] body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .page-top h2,
+:root[data-theme="dark"] .section-title,
+:root[data-theme="dark"] .summary-panel h3,
+:root[data-theme="dark"] .bank-transfer-details h4,
+:root[data-theme="dark"] .order-result h4,
+:root[data-theme="dark"] .order-modal-title {
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .page-top p,
+:root[data-theme="dark"] .subsection-title,
+:root[data-theme="dark"] .shipping-option small,
+:root[data-theme="dark"] .payment-option small,
+:root[data-theme="dark"] .item-meta,
+:root[data-theme="dark"] .voucher-list-title,
+:root[data-theme="dark"] .voucher-card-desc,
+:root[data-theme="dark"] .bank-transfer-note {
+  color: var(--muted);
+}
+
+:root[data-theme="dark"] .form-panel,
+:root[data-theme="dark"] .summary-panel,
+:root[data-theme="dark"] .order-modal-box {
+  background: var(--card);
+  border-color: var(--line);
+  box-shadow: var(--shadow-md);
+}
+
+:root[data-theme="dark"] .field label,
+:root[data-theme="dark"] .shipping-option strong,
+:root[data-theme="dark"] .payment-option strong,
+:root[data-theme="dark"] .item-name,
+:root[data-theme="dark"] .voucher-header,
+:root[data-theme="dark"] .voucher-card-title {
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .field input,
+:root[data-theme="dark"] .field select,
+:root[data-theme="dark"] .field textarea,
+:root[data-theme="dark"] .email-input,
+:root[data-theme="dark"] .voucher-input-row input {
+  background: var(--paper-dark);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .shipping-option,
+:root[data-theme="dark"] .payment-option,
+:root[data-theme="dark"] .bank-transfer-details,
+:root[data-theme="dark"] .order-result,
+:root[data-theme="dark"] .voucher-box,
+:root[data-theme="dark"] .voucher-card,
+:root[data-theme="dark"] .note {
+  background: var(--paper-dark);
+  border-color: var(--line);
+  color: var(--ink-soft);
+}
+
+:root[data-theme="dark"] .payment-option.is-selected,
+:root[data-theme="dark"] .voucher-card.is-active {
+  background: var(--forest-soft);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 1px var(--gold);
+}
+
+:root[data-theme="dark"] .order-item,
+:root[data-theme="dark"] .summary-row.total {
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .order-item strong,
+:root[data-theme="dark"] .summary-row.total,
+:root[data-theme="dark"] .order-result a,
+:root[data-theme="dark"] .checkout-empty-state a,
+:root[data-theme="dark"] .order-highlight,
+:root[data-theme="dark"] [data-checkout-status] {
+  color: var(--gold-dark);
+}
+
+:root[data-theme="dark"] .summary-row,
+:root[data-theme="dark"] .order-modal-desc {
+  color: var(--ink-soft);
+}
+
+:root[data-theme="dark"] .voucher-badge,
+:root[data-theme="dark"] .voucher-card-code,
+:root[data-theme="dark"] .order-modal-icon {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+  color: var(--gold-dark);
+}
+
+:root[data-theme="dark"] .voucher-select-btn {
+  background: var(--card);
+  border-color: var(--gold);
+  color: var(--gold-dark);
+}
+
+:root[data-theme="dark"] .voucher-card.is-active .voucher-select-btn {
+  background: var(--gold);
+  color: var(--forest);
+}
+
+:root[data-theme="dark"] .voucher-msg.is-success {
+  color: var(--success);
+}
+
+:root[data-theme="dark"] .voucher-msg.is-error {
+  color: var(--danger);
+}
+
+:root[data-theme="dark"] .order-modal-overlay {
+  background-color: rgba(15, 22, 18, 0.78);
 }

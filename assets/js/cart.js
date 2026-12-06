@@ -16,7 +16,132 @@ document.addEventListener("DOMContentLoaded", () => {
     discount: summaryBox.querySelector("[data-cart-discount]"),
     total: summaryBox.querySelector("[data-cart-total]"),
     checkout: summaryBox.querySelector(".primary-btn"),
+    continueShopping: summaryBox.querySelector(".secondary-btn"),
   };
+
+  function getOrCreateLoginModal() {
+    let modal = document.getElementById("loginRequiredModal");
+    if (modal) return modal;
+
+    modal = document.createElement("div");
+    modal.className = "login-modal-overlay";
+    modal.id = "loginRequiredModal";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-labelledby", "loginModalTitle");
+    modal.setAttribute("aria-hidden", "true");
+
+    modal.innerHTML = `
+      <div class="login-modal">
+        <button
+          type="button"
+          class="login-modal-close"
+          data-login-modal-close
+          aria-label="Đóng thông báo"
+        >
+          ×
+        </button>
+
+        <div class="login-modal-icon" aria-hidden="true">
+          <svg
+            width="36"
+            height="36"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle cx="9.5" cy="7.5" r="3.5" fill="currentColor" />
+            <path
+              d="M3.5 18.5C3.5 15.4624 6.18629 13 9.5 13C10.67 13 11.762 13.307 12.686 13.838C12.25 14.432 12 15.164 12 15.95V19H3.5V18.5Z"
+              fill="currentColor"
+            />
+            <rect
+              x="14"
+              y="13.5"
+              width="7"
+              height="6"
+              rx="1.5"
+              fill="#C69B4B"
+            />
+            <path
+              d="M15.5 13.5V12C15.5 10.8954 16.3954 10 17.5 10C18.6046 10 19.5 10.8954 19.5 12V13.5"
+              stroke="#C69B4B"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+
+        <h3 id="loginModalTitle">Yêu cầu đăng nhập</h3>
+        <p>
+          Bạn cần đăng nhập tài khoản BOOKBACK để tiến hành đặt hàng và nhận
+          nhiều ưu đãi hấp dẫn.
+        </p>
+
+        <div class="login-modal-actions">
+          <button
+            type="button"
+            class="login-modal-later"
+            data-login-modal-close
+          >
+            Để sau
+          </button>
+          <a href="login.html" class="login-modal-submit">Đăng nhập ngay</a>
+        </div>
+      </div>
+    `;
+
+    document.body.append(modal);
+
+    modal.querySelectorAll("[data-login-modal-close]").forEach((btn) => {
+      btn.addEventListener("click", closeLoginModal);
+    });
+
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) {
+        closeLoginModal();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && modal.classList.contains("open")) {
+        closeLoginModal();
+      }
+    });
+
+    return modal;
+  }
+
+  function isUserLoggedIn() {
+    const topBar = document.querySelector(".top-bar");
+    if (!topBar) return false;
+    if (
+      topBar.querySelector(
+        ".header-account-link, .header-logout, [data-logout]",
+      )
+    ) {
+      return true;
+    }
+    const loginLink = topBar.querySelector('a[href*="login.html"]');
+    return Boolean(topBar.querySelector(".top-left")) && !loginLink;
+  }
+
+  function openLoginModal() {
+    const loginModal = getOrCreateLoginModal();
+    window.sessionStorage.setItem(
+      "bookbackRedirectAfterLogin",
+      "checkout.html",
+    );
+    loginModal.classList.add("open");
+    loginModal.setAttribute("aria-hidden", "false");
+  }
+
+  function closeLoginModal() {
+    const loginModal = document.getElementById("loginRequiredModal");
+    if (!loginModal) return;
+    loginModal.classList.remove("open");
+    loginModal.setAttribute("aria-hidden", "true");
+  }
 
   function render() {
     try {
@@ -130,12 +255,12 @@ document.addEventListener("DOMContentLoaded", () => {
       summary.total.textContent = cartApi.formatMoney(total);
 
       const isEmpty = !items.length;
-      summary.checkout.setAttribute("aria-disabled", String(isEmpty));
-      summary.checkout.classList.toggle("is-disabled", isEmpty);
+      summary.checkout?.setAttribute("aria-disabled", String(isEmpty));
+      summary.checkout?.classList.toggle("is-disabled", isEmpty);
       if (isEmpty) {
-        summary.checkout.setAttribute("tabindex", "-1");
+        summary.checkout?.setAttribute("tabindex", "-1");
       } else {
-        summary.checkout.removeAttribute("tabindex");
+        summary.checkout?.removeAttribute("tabindex");
       }
 
       cartApi.updateCount(items);
@@ -177,10 +302,20 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  summary.checkout.addEventListener("click", (event) => {
+  summary.checkout?.addEventListener("click", (event) => {
     if (summary.checkout.getAttribute("aria-disabled") === "true") {
       event.preventDefault();
+      return;
     }
+
+    if (!isUserLoggedIn()) {
+      event.preventDefault();
+      openLoginModal();
+    }
+  });
+
+  summary.continueShopping?.addEventListener("click", () => {
+    window.location.href = "books.html";
   });
 
   window.addEventListener("bookback:cart-changed", render);

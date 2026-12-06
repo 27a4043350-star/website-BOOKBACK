@@ -21,7 +21,7 @@ let selectedGroup = "all";
 
 // PHÂN TRANG
 let currentPage = 1;
-const booksPerPage = 12;
+const booksPerPage = 9;
 let filteredBooks = bookData;
 
 // TẠO KHU VỰC PHÂN TRANG
@@ -68,7 +68,7 @@ function displayBooks(list) {
 
     bookList.innerHTML += `
 
-        <div class="col-12 col-sm-6 col-lg-3 mb-4">
+        <div class="col-12 col-sm-6 col-lg-4 mb-4">
 
             <!-- Khung chứa toàn bộ thẻ sách -->
             <div class="book-card">
@@ -90,7 +90,7 @@ function displayBooks(list) {
                 <div class="book-card-content">
 
                     <!-- Tên sách -->
-                    <h3>${book.title}</h3>
+                    <h3 title="${book.title}">${book.title}</h3>
 
                     <!-- Giá sách -->
                     <div class="book-price">

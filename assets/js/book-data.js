@@ -804,16 +804,5 @@ const bookData = [
         description: "Cuốn sách khai thác góc nhìn lý thuyết trò chơi trong lĩnh vực tài chính và các quyết định có tính chiến lược.",
         views: 0, purchases: 0
     },
-    {
-        id: "B013", name: "B013",
-        title: "Hạt giống tâm hồn",
-        group: "Kinh tế", type: "Sách tham khảo",
-        author: "Nhiều tác giả",
-        price: 65000, oldPrice: 95000, condition: 90,
-        status: "Đang bán",
-        image: "",
-        description: "Sách đọc thêm về những câu chuyện và bài học tích cực trong cuộc sống.",
-        views: 0, purchases: 0
-    }
 ];
 

@@ -323,129 +323,118 @@
     background: #e8eee7;
 }
 
-/* ================= KHUNG MỖI CUỐN SÁCH Ở DANH SÁCH SÁCH================= */
+/* ================= KHUNG MỖI CUỐN SÁCH Ở DANH SÁCH SÁCH ================= */
 
-/* Khung ngoài của sách */
 #book-list .book-card {
     width: 100%;
     height: 100%;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
+    box-sizing: border-box;
 
-    background-color: #fff;
-    border: 1px solid #e8e8e8;
-    border-radius: 13px;
-    padding: 12px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
 
-    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-    transition: all 0.3s ease;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 /* Khung ảnh sách */
 #book-list .book-image-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
     width: 100%;
-    aspect-ratio: 3 / 4;
+    height: 250px;
     padding: 10px;
+    overflow: hidden;
     box-sizing: border-box;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    position: relative;
-    overflow: hidden;
-
-    background-color: #ffffff;
-    border-radius: 10px;
+    background: #ffffff;
 }
 
 /* Ảnh sách */
 #book-list .book-image-wrapper img {
-    max-width: 100%;
-    max-height: 100%;
-    width: auto;
-    height: auto;
-
-    object-fit: contain;
-    transition: transform 0.4s ease;
-}
-
-/* HIỆU ỨNG KHI DI CHUỘT VÀO SÁCH */
-
-#book-list .book-card:hover {
-    transform: translateY(-5px);
-    border-color: #2864ff;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
-}
-
-/* Ảnh sách phóng to nhẹ */
-#book-list .book-card:hover .book-image-wrapper img {
-    transform: scale(1.04);
-}
-
-.book-cover-placeholder {
-    display: grid;
     width: 100%;
     height: 100%;
-    place-items: center;
-    color: var(--forest-hover);
-    background: linear-gradient(145deg, var(--forest-soft), var(--paper));
-    font-weight: 700;
-    letter-spacing: 0.12em;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+}
+
+/* Nhãn tình trạng */
+#book-list .book-condition {
+    top: 10px;
+    left: 10px;
+    right: auto;
+    z-index: 2;
+}
+
+/* Hiệu ứng khi di chuột */
+#book-list .book-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
 }
 
 /* Phần nội dung sách */
-.book-card-content {
+#book-list .book-card-content {
     display: flex;
     flex-direction: column;
-    flex-grow: 1;
+    flex: 1;
+    padding: 14px;
 }
 
 /* Tên sách */
 #book-list .book-card-content h3 {
+    height: 50px;
+    min-height: 50px;
+    margin: 0 0 12px;
+
+    font-family: Georgia, serif;
     font-size: 17px;
-    line-height: 1.4;
-
-    height: 48px;
-    min-height: 48px;
-
+    line-height: 1.5;
+    font-weight: bold;
     overflow: hidden;
+
     display: -webkit-box;
-    -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
-    line-clamp: 2;
+    -webkit-box-orient: vertical;
 }
 
-/* Khung giá */
+/* Giá sách */
 #book-list .book-card-content .book-price {
-    min-height: 55px;
-    height: auto;
+    min-height: 48px;
+    margin: 8px 0 14px;
 
     display: flex;
-    flex-direction: column;
-    align-items: flex-end;
+    flex-wrap: wrap;
+    align-items: center;
     justify-content: center;
-
-    gap: 2px;
-    margin: 5px 0;
+    gap: 8px;
 }
 
 /* Giá gốc */
 #book-list .old-price {
-    font-size: 14px;
-    color: #999;
+    font-size: 13px;
 }
 
-/* Giá giảm */
+/* Giá bán */
 #book-list .new-price {
-    font-size: 23px;
-    color: #e53935;
-    font-weight: bold;
+    font-size: 21px;
+    color: #ff382f;
 }
+
 /* Nút xem chi tiết */
-.book-card-content .btn {
+#book-list .book-card-content .btn {
+    width: 100%;
     margin-top: auto;
-    align-self: center;
+    align-self: stretch;
+    text-align: center;
+    box-sizing: border-box;
 }
 
 /* Khung tên sách */

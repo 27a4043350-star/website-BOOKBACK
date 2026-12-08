@@ -1,21 +1,30 @@
+
 (() => {
+  "use strict";
+
+/* 1. CẤU HÌNH VÀ ĐỌC DỮ LIỆU*/ 
+
   const USERS_KEY = "bookback-users";
   const CURRENT_USER_KEY = "bookback-current-user";
   const ORDERS_KEY = "bookback-orders";
 
   function readStorage(key, fallback) {
     try {
-      const value = JSON.parse(localStorage.getItem(key));
-      return value ?? fallback;
-    } catch {
+      const data = localStorage.getItem(key);
+      return data ? JSON.parse(data) : fallback;
+    } catch (error) {
+      console.error(`Lỗi đọc dữ liệu ${key}:`, error);
       return fallback;
     }
+  }
+
+  function saveStorage(key, value) {
+    localStorage.setItem(key, JSON.stringify(value));
   }
 
   const users = readStorage(USERS_KEY, []);
   const currentUser = readStorage(CURRENT_USER_KEY, null);
 
-  // Chưa đăng nhập thì quay về trang đăng nhập
   if (!currentUser || !Array.isArray(users)) {
     window.location.replace("login.html");
     return;
@@ -32,31 +41,39 @@
     return;
   }
 
-  // Cập nhật dữ liệu người dùng
+
+  /* 2. HIỂN THỊ THÔNG TIN TÀI KHOẢN */
+
+  function setText(id, value) {
+    const element = document.getElementById(id);
+
+    if (element) {
+      element.textContent = value;
+    }
+  }
+
   function renderProfile() {
     const name = user.name || "Người dùng";
     const email = user.email || "";
 
-    document.getElementById("accountAvatar").textContent =
-      name.trim().charAt(0).toUpperCase();
+    setText("accountAvatar", name.trim().charAt(0).toUpperCase());
+    setText("sidebarUserName", name);
+    setText("sidebarUserEmail", email);
+    setText("welcomeUserName", name);
+    setText("accountTopGreeting", `Xin chào, ${name}`);
 
-    document.getElementById("sidebarUserName").textContent = name;
-    document.getElementById("sidebarUserEmail").textContent = email;
-    document.getElementById("welcomeUserName").textContent = name;
-    document.getElementById("accountTopGreeting").textContent =
-      `Xin chào, ${name}`;
-
-    document.getElementById("profileName").textContent = name;
-    document.getElementById("profileEmail").textContent = email;
-    document.getElementById("profilePhone").textContent =
-      user.phone || "Chưa cập nhật";
-    document.getElementById("profileAddress").textContent =
-      user.address || "Chưa cập nhật";
+    setText("profileName", name);
+    setText("profileEmail", email);
+    setText("profilePhone", user.phone || "Chưa cập nhật");
+    setText("profileAddress", user.address || "Chưa cập nhật");
   }
 
   renderProfile();
 
-  // CHỈNH SỬA HỒ SƠ
+  
+  /* 3. CHỈNH SỬA THÔNG TIN CÁ NHÂN */
+
+
   const editForm = document.getElementById("profileEditForm");
   const profileInformation = document.getElementById("profileInformation");
 
@@ -65,70 +82,100 @@
   const editAddress = document.getElementById("editAddress");
 
   function openEditForm() {
+    if (!editForm || !profileInformation) return;
+
     editName.value = user.name || "";
     editPhone.value = user.phone || "";
     editAddress.value = user.address || "";
 
     profileInformation.hidden = true;
     editForm.hidden = false;
+
     editName.focus();
   }
 
   function closeEditForm() {
+    if (!editForm || !profileInformation) return;
+
     editForm.hidden = true;
     profileInformation.hidden = false;
   }
 
   document.getElementById("editProfileBtn")
-    .addEventListener("click", openEditForm);
+    ?.addEventListener("click", openEditForm);
 
   document.getElementById("profileEditInline")
-    .addEventListener("click", openEditForm);
+    ?.addEventListener("click", openEditForm);
 
   document.getElementById("cancelEditBtn")
-    .addEventListener("click", closeEditForm);
+    ?.addEventListener("click", closeEditForm);
 
-  editForm.addEventListener("submit", (event) => {
-    event.preventDefault();
+  // XỬ LÝ LƯU THÔNG TIN
 
-    const name = editName.value.trim();
-    const phone = editPhone.value.trim();
-    const address = editAddress.value.trim();
+  if (editForm) {
+    editForm.addEventListener("submit", (event) => {
+      event.preventDefault();
 
-    if (!name) {
-      alert("Vui lòng nhập họ và tên.");
-      editName.focus();
-      return;
-    }
+      const name = editName.value.trim();
+      const phone = editPhone.value.trim();
+      const address = editAddress.value.trim();
 
-    user.name = name;
-    user.phone = phone;
-    user.address = address;
+      if (!name) {
+        alert("Vui lòng nhập họ và tên.");
+        editName.focus();
+        return;
+      }
 
-    try {
-      localStorage.setItem(USERS_KEY, JSON.stringify(users));
-
-      const updatedCurrentUser = {
-        id: user.id,
-        name: user.name,
-        email: user.email
+      // Tạo bản dữ liệu mới, chưa thay đổi dữ liệu gốc
+      const updatedUser = {
+        ...user,
+        name,
+        phone,
+        address
       };
 
-      localStorage.setItem(
-        CURRENT_USER_KEY,
-        JSON.stringify(updatedCurrentUser)
+      const updatedUsers = users.map((item) =>
+        item === user ? updatedUser : item
       );
 
+      const updatedCurrentUser = {
+        ...currentUser,
+        id: updatedUser.id,
+        name: updatedUser.name,
+        email: updatedUser.email
+      };
+
+      // Lưu dữ liệu
+      try {
+        saveStorage(USERS_KEY, updatedUsers);
+        saveStorage(CURRENT_USER_KEY, updatedCurrentUser);
+      } catch (error) {
+        console.error("Lỗi lưu thông tin tài khoản:", error);
+
+        // Khôi phục dữ liệu cũ nếu quá trình lưu thất bại
+        try {
+          saveStorage(USERS_KEY, users);
+          saveStorage(CURRENT_USER_KEY, currentUser);
+        } catch (rollbackError) {
+          console.error("Lỗi khôi phục dữ liệu:", rollbackError);
+        }
+
+        alert("Không thể lưu thông tin. Vui lòng thử lại.");
+        return;
+      }
+
+      // Chỉ cập nhật dữ liệu trong bộ nhớ sau khi lưu thành công
+      Object.assign(user, updatedUser);
+
+      // Cập nhật giao diện
       renderProfile();
       closeEditForm();
 
       alert("Cập nhật thông tin thành công!");
-    } catch {
-      alert("Không thể lưu thông tin. Vui lòng thử lại.");
-    }
-  });
+    });
+  }
+  // 4. HIỂN THỊ LỊCH SỬ ĐƠN HÀNG
 
-  // HIỂN THỊ LỊCH SỬ ĐƠN HÀNG
   function formatMoney(amount) {
     return Number(amount || 0).toLocaleString("vi-VN") + "đ";
   }
@@ -143,8 +190,21 @@
     return date.toLocaleDateString("vi-VN");
   }
 
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, (char) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]);
+  }
+
   function renderOrders() {
     const tbody = document.getElementById("accountOrdersBody");
+
+    if (!tbody) return;
+
     const allOrders = readStorage(ORDERS_KEY, []);
 
     if (!Array.isArray(allOrders)) {
@@ -158,7 +218,6 @@
       return;
     }
 
-    // Chỉ lấy đơn hàng của tài khoản đang đăng nhập
     const userOrders = allOrders
       .filter((order) =>
         order.customer?.email?.trim().toLowerCase() ===
@@ -213,22 +272,14 @@
     }).join("");
   }
 
-  // Tránh đưa dữ liệu người dùng trực tiếp vào HTML
-  function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, (char) => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    })[char]);
-  }
-
   renderOrders();
 
-  // ĐĂNG XUẤT
+  // 5. ĐĂNG XUẤT
+
   function logout() {
-    const confirmed = confirm("Bạn có chắc chắn muốn đăng xuất không?");
+    const confirmed = confirm(
+      "Bạn có chắc chắn muốn đăng xuất không?"
+    );
 
     if (!confirmed) return;
 
@@ -236,13 +287,15 @@
     window.location.replace("../index.html");
   }
 
+  // Chỉ gắn sự kiện nếu nút thực sự tồn tại
   document.getElementById("topLogoutBtn")
-    .addEventListener("click", logout);
+    ?.addEventListener("click", logout);
 
   document.getElementById("sidebarLogoutBtn")
-    .addEventListener("click", logout);
+    ?.addEventListener("click", logout);
 
-  // ĐỔI TRẠNG THÁI MENU KHI CHỌN MỤC
+  // 6. TRẠNG THÁI MENU TÀI KHOẢN
+
   document.querySelectorAll(".account-menu-link[href^='#']")
     .forEach((link) => {
       link.addEventListener("click", () => {
@@ -252,4 +305,5 @@
         link.classList.add("active");
       });
     });
+
 })();

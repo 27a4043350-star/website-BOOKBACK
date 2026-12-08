@@ -1,6 +1,6 @@
 # 📚 BOOKBACK
 
-**Website mua bán sách cũ dành cho sinh viên Học viện Ngân hàng**
+**Website mua bán sách cũ dành cho sinh viên**
 
 > Bài tập lớn cuối kỳ – Môn **Thiết kế Web** (mã lớp học phần 261IS19A02) – Học viện Ngân hàng
 
@@ -12,162 +12,186 @@
 
 ## 1. Giới thiệu
 
-**BOOKBACK** là website hỗ trợ sinh viên Học viện Ngân hàng (HVNH) mua, bán và trao đổi sách cũ. Tên gọi BOOKBACK thể hiện tinh thần cho những cuốn sách "quay trở lại" tay người học: một cuốn sách khép lại với người này sẽ trở thành nguồn tri thức cho người khác.
+**BOOKBACK** là website mua bán sách cũ dành cho sinh viên, được xây dựng nhằm hỗ trợ người dùng tìm kiếm, tham khảo và lựa chọn những cuốn sách phù hợp với nhu cầu học tập. Website hướng đến việc tạo ra một kênh trao đổi sách thuận tiện, giúp những cuốn sách sau khi được sử dụng vẫn có thể tiếp tục đến với người học khác.
 
-### Bối cảnh và vấn đề
+### Bối cảnh và ý tưởng
 
-Giáo trình và tài liệu học tập là khoản chi không nhỏ với sinh viên, trong khi nhiều cuốn chỉ dùng trong một học kỳ. Hiện nay, việc mua bán sách cũ chủ yếu diễn ra trên các sàn thương mại điện tử đa ngành hoặc hội nhóm mạng xã hội, với nhiều hạn chế:
-
-- Khó tìm đúng giáo trình theo môn học, chuyên ngành vì giao diện tìm kiếm chưa được tối ưu.
-- Thông tin về tình trạng sách (độ mới) thiếu rõ ràng, khó kiểm chứng chất lượng.
-- Rủi ro khi giao dịch qua các hội nhóm thiếu minh bạch.
-- Phí vận chuyển đôi khi cao so với giá trị cuốn sách.
-- Sách không còn dùng đến bị bỏ không, trong khi sinh viên khóa sau lại cần.
-
-### Giải pháp
-
-BOOKBACK là nền tảng chuyên biệt cho sinh viên HVNH, nơi sinh viên có thể:
-
-- Xem danh mục sách rõ ràng, tìm kiếm, lọc theo thể loại, khoảng giá, độ mới và sắp xếp theo giá.
-- Xem thông tin chi tiết từng cuốn: giá bán, giá bìa gốc, độ mới, tình trạng còn/hết.
-- Ước tính nhanh giá bán sách cũ và số tiền tiết kiệm được so với mua sách mới bằng công cụ tính.
-- Đặt mua qua giỏ hàng và thanh toán, hoặc gửi thông tin để bán lại sách không còn sử dụng.
+Sách học tập, giáo trình và tài liệu tham khảo là những sản phẩm có nhu cầu sử dụng thường xuyên đối với sinh viên. Tuy nhiên, sau mỗi học kỳ, nhiều cuốn sách vẫn còn giá trị nhưng không còn được chủ sở hữu sử dụng. Trong khi đó, những sinh viên khác lại có nhu cầu tìm mua các tài liệu này với mức giá phù hợp. Xuất phát từ thực tế đó, nhóm lựa chọn xây dựng BOOKBACK với ý tưởng kết nối người có nhu cầu bán lại sách và người muốn tìm mua sách cũ.
 
 ### Mục tiêu
 
-- Giúp sinh viên dễ dàng tìm kiếm sách cũ theo đúng nhu cầu học tập.
-- Hỗ trợ sinh viên mua sách với giá phù hợp, tiết kiệm chi phí học tập.
-- Tạo kênh để sinh viên bán lại những cuốn sách không còn sử dụng, hình thành vòng tuần hoàn tri thức.
-- Giúp việc mua bán, trao đổi sách trở nên thuận tiện, minh bạch và đáng tin cậy hơn.
+- Hỗ trợ người dùng tìm kiếm và lựa chọn sách cũ theo nhu cầu.
+- Cung cấp thông tin sản phẩm rõ ràng, bao gồm hình ảnh, giá bán và tình trạng sách.
+- Hỗ trợ sinh viên tiết kiệm chi phí thông qua việc mua và tái sử dụng sách.
+- Tạo không gian trao đổi sách thuận tiện, góp phần hạn chế lãng phí tài liệu học tập.
 
 ### Đối tượng sử dụng
 
-- **Người mua:** sinh viên HVNH cần giáo trình, sách chuyên ngành, tài liệu tham khảo với chi phí thấp.
-- **Người bán:** sinh viên có sách đã học xong muốn bán lại hoặc thanh lý.
+- **Người mua:** Sinh viên có nhu cầu tìm kiếm giáo trình, sách chuyên ngành và tài liệu tham khảo với mức giá phù hợp.
+- **Người bán:** Sinh viên hoặc người dùng có sách đã qua sử dụng và muốn bán lại cho những người có nhu cầu.
 
 ### Giá trị mang lại
 
-- **Tiết kiệm chi phí:** sách cũ có giá thấp hơn đáng kể so với giá bìa.
-- **Tiện lợi:** tìm đúng sách nhanh, thông tin hiển thị rõ ràng trên cả máy tính và điện thoại.
-- **Bền vững:** tái sử dụng sách, giảm lãng phí tri thức sau mỗi học kỳ.
+- **Tiết kiệm:** Giúp người mua tiếp cận sách cũ với mức giá phù hợp hơn.
+- **Thuận tiện:** Hỗ trợ tìm kiếm, lọc và tham khảo thông tin sách trên cùng một nền tảng.
+- **Tái sử dụng:** Kéo dài giá trị sử dụng của sách, góp phần hình thành vòng tuần hoàn tri thức.
 
 ---
 
 ## 2. Thành viên nhóm
 
-| STT | Họ và tên | Mã sinh viên | Vai trò | Phụ trách chính |
+| STT | Họ và tên | Mã sinh viên | Vai trò | Công việc phụ trách |
 |:---:|---|:---:|---|---|
-| 1 | Quách Phương Thảo | 27A4043350 | Nhóm trưởng | Cấu trúc dự án, README, phân tích & thiết kế giao diện chung, trang chủ (`index.html`), `main.css`, Git & Deploy |
-| 2 | Nguyễn Tấn Sang | 27A4043343 | Thành viên | Trang danh mục sách (`books.html`), trang chi tiết sách (`book-detail.html`) |
-| 3 | Đặng Duy Quang | 27A4043340 | Thành viên | Giỏ hàng (`cart.html`), thanh toán (`checkout.html`), liên hệ & thu mua (`contact.html`), `validation.js`, bảng kiểm thử |
-| 4 | Đặng Xuân Quang | 27A4043341 | Thành viên | Công cụ tính giá (`calculator.html`), JSON + AJAX + tìm kiếm, lọc, sắp xếp |
+| 1 | Quách Phương Thảo | 27A4043350 | Nhóm trưởng | Phân tích giao diện, xây dựng trang chủ, CSS dùng chung, chế độ sáng/tối, đăng nhập, đăng ký, nút quay về đầu trang, README và nội dung sử dụng AI |
+| 2 | Nguyễn Tấn Sang | 27A4043343 | Thành viên | Xây dựng trang danh mục sách và trang chi tiết sách |
+| 3 | Đặng Xuân Quang | 27A4043341 | Thành viên | Xây dựng trang giới thiệu, công cụ tính giá, chatbot; xử lý dữ liệu JSON/AJAX, tìm kiếm, lọc và sắp xếp sách |
+| 4 | Đặng Duy Quang | 27A4043340 | Thành viên | Xây dựng popup, trang khuyến mãi, giỏ hàng, thanh toán, liên hệ và thu mua; kiểm tra dữ liệu biểu mẫu và tham gia kiểm thử |
 
 ---
 
 ## 3. Chức năng và các trang của website
 
+### 3.1. Danh sách các trang
+
 | Trang | File | Mô tả |
 |---|---|---|
-| Trang chủ | `index.html` | Banner, giới thiệu BOOKBACK, danh mục sách, sách nổi bật, lợi ích của việc mua sách cũ |
-| Danh mục sách | `pages/books.html` | Danh sách sách dạng card, sidebar lọc theo thể loại, giá, độ mới; tìm kiếm và sắp xếp |
-| Chi tiết sách | `pages/book-detail.html` | Ảnh bìa, thông tin sách, giá, tình trạng, chọn số lượng, sản phẩm liên quan |
-| Giới thiệu | `pages/about.html` | Ý tưởng dự án, vấn đề cần giải quyết, giá trị mang lại, thông tin nhóm |
-| Liên hệ & Thu mua | `pages/contact.html` | Form liên hệ và form thu mua sách cũ, kiểm tra dữ liệu nhập |
-| Công cụ tính | `pages/calculator.html` | Tính giá bán sách cũ dự kiến và số tiền tiết kiệm so với mua mới |
-| Giỏ hàng | `pages/cart.html` | Tăng/giảm số lượng, tự động tính tổng tiền, lưu giỏ hàng bằng LocalStorage |
-| Thanh toán | `pages/checkout.html` | Form thông tin nhận hàng, phương thức thanh toán, tổng đơn hàng, mã giảm giá |
+| Trang chủ | `index.html` | Hiển thị banner, sách nổi bật, sách bán chạy, chính sách và quyền lợi, đánh giá khách hàng và tin tức nổi bật |
+| Trang giới thiệu | `pages/about.html` | Giới thiệu câu chuyện BOOKBACK, giá trị mang lại và những cam kết của website |
+| Danh mục sách | `pages/books.html` | Hiển thị sách theo danh mục, hỗ trợ tìm kiếm, lọc theo khoảng giá, độ mới và sắp xếp |
+| Chi tiết sách | `pages/book-detail.html` | Hiển thị hình ảnh, tên sách, giá bán, tình trạng và các thông tin liên quan |
+| Công cụ tính giá | `pages/calculator.html` | Hỗ trợ người dùng tham khảo giá bán sách cũ thông qua công cụ tính giá |
+| Liên hệ | `pages/contact.html` | Cung cấp thông tin liên hệ và hỗ trợ người dùng có nhu cầu bán, thu mua sách |
+| Khuyến mãi | `pages/promotion.html` | Hiển thị các chương trình và thông tin ưu đãi của BOOKBACK |
+| Đăng nhập | `pages/login.html` | Cung cấp biểu mẫu đăng nhập tài khoản |
+| Đăng ký | `pages/register.html` | Cung cấp biểu mẫu tạo tài khoản mới |
+| Tài khoản | `pages/account.html` | Hiển thị thông tin và các nội dung quản lý tài khoản người dùng |
+| Giỏ hàng | `pages/cart.html` | Hiển thị danh sách sách đã thêm vào giỏ hàng và thông tin sản phẩm |
+| Thanh toán | `pages/checkout.html` | Hiển thị thông tin đơn hàng và biểu mẫu phục vụ quá trình đặt hàng |
+| Chính sách | `pages/Chinh-sach/` | Bao gồm chính sách bảo mật dữ liệu, bảo mật thanh toán, đổi trả và giao hàng |
+| Hướng dẫn và điều khoản | `pages/Huong-dan/` | Bao gồm hướng dẫn mua hàng, hướng dẫn thanh toán và điều khoản dịch vụ |
+| Tin tức | `pages/Tin-Tuc/` | Hiển thị các bài viết về sách cũ, lối sống xanh và văn hóa đọc |
+| Trợ lý BOOKBACK | `pages/chatbot.html` | Cung cấp giao diện trợ lý trực tuyến nhằm hỗ trợ người dùng tìm hiểu thông tin |
 
-### Tính năng nổi bật
+### 3.2. Tính năng nổi bật
 
-- Giao diện thống nhất (màu sắc, font chữ, header, navbar, footer) trên toàn bộ website.
-- Responsive trên điện thoại, máy tính bảng và laptop.
-- Hiển thị dữ liệu sách động từ file JSON bằng AJAX.
-- Tìm kiếm, lọc theo giá, sắp xếp giá tăng/giảm dần.
-- Kiểm tra dữ liệu form (email, số điện thoại 10 số, trường bắt buộc) bằng JavaScript.
-- Giỏ hàng lưu bằng LocalStorage, đồng bộ số lượng trên biểu tượng giỏ hàng.
+- **Tìm kiếm và lọc sách:** Tìm kiếm theo tên sách, lọc theo khoảng giá và độ mới, hỗ trợ lựa chọn danh mục.
+- **Sắp xếp sản phẩm:** Cho phép sắp xếp danh sách sách theo giá.
+- **Xem chi tiết sản phẩm:** Hiển thị thông tin, hình ảnh, giá bán và tình trạng của từng cuốn sách.
+- **Giỏ hàng:** Hỗ trợ thêm sách, thay đổi số lượng và tính tổng tiền sản phẩm.
+- **Đặt hàng:** Cung cấp biểu mẫu nhập thông tin nhận hàng, hiển thị thông tin đơn hàng và hỗ trợ lựa chọn phương thức thanh toán.
+- **Công cụ tính giá:** Hỗ trợ tham khảo giá bán sách cũ.
+- **Quản lý tài khoản:** Hỗ trợ đăng nhập, đăng ký và cập nhật thông tin người dùng.
+- **Tiện ích hỗ trợ:** Banner, popup, chương trình khuyến mãi, voucher và chatbot.
+- **Giao diện:** Thiết kế thống nhất, hỗ trợ nhiều kích thước màn hình và chế độ sáng/tối.
 
 ---
 
 ## 4. Công nghệ sử dụng
 
-| Nhóm | Công nghệ |
-|---|---|
-| Giao diện | HTML5, CSS3, Bootstrap 4 |
-| Xử lý | JavaScript (DOM, Event, Validation), jQuery |
-| Dữ liệu | JSON, AJAX, LocalStorage |
-| Quản lý mã nguồn | Git, GitHub |
-| Triển khai | `<điền nền tảng deploy: GitHub Pages / Netlify / Vercel>` |
+| Nhóm | Công nghệ | Mục đích sử dụng |
+|---|---|---|
+| Giao diện | HTML5 | Xây dựng cấu trúc và nội dung các trang website |
+| Thiết kế | CSS3 | Định dạng bố cục, màu sắc, font chữ, hiệu ứng và giao diện responsive |
+| Thư viện giao diện | Bootstrap 4.6.2 | Hỗ trợ bố cục dạng lưới và chia cột trên các kích thước màn hình |
+| Xử lý chức năng | JavaScript | Xử lý tương tác, tìm kiếm, lọc, sắp xếp, biểu mẫu và các chức năng của website |
+| Dữ liệu | JSON, AJAX | Lưu trữ và tải dữ liệu sách để hiển thị trên giao diện |
+| Lưu trữ phía trình duyệt | LocalStorage | Lưu trữ một số dữ liệu như thông tin tài khoản và giỏ hàng |
+| Quản lý mã nguồn | Git, GitHub | Theo dõi lịch sử chỉnh sửa và phối hợp phát triển dự án |
 
 ---
 
 ## 5. Cấu trúc thư mục
 
-```
+```text
 BOOKBACK/
-├── index.html              # Trang chủ
+├── index.html
 ├── pages/
-│   ├── books.html          # Danh mục sách
-│   ├── book-detail.html    # Chi tiết sách
-│   ├── about.html          # Giới thiệu
-│   ├── contact.html        # Liên hệ & Thu mua
-│   ├── calculator.html     # Công cụ tính
-│   ├── cart.html           # Giỏ hàng
-│   └── checkout.html       # Thanh toán
+│   ├── about.html
+│   ├── account.html
+│   ├── book-detail.html
+│   ├── books.html
+│   ├── calculator.html
+│   ├── cart.html
+│   ├── chatbot.html
+│   ├── checkout.html
+│   ├── contact.html
+│   ├── login.html
+│   ├── pop-up1.html
+│   ├── promotion.html
+│   ├── register.html
+│   ├── Chinh-sach/
+│   ├── Huong-dan/
+│   └── Tin-Tuc/
 ├── assets/
 │   ├── css/
-│   │   └── main.css        # CSS dùng chung toàn website
 │   ├── js/
-│   │   ├── validation.js   # Kiểm tra dữ liệu form
-│   │   └── ...             # Các file JS khác
 │   ├── data/
-│   │   └── books.json      # Dữ liệu sách
-│   └── images/             # Hình ảnh, ảnh bìa sách
-├── docs/                   # Tài liệu: sitemap, wireframe, bảng test, AI_USAGE
+│   │   └── books.json
+│   └── images/
+├── docs/
+│   └── AI_USAGE.md
 └── README.md
 ```
-
-<!-- sau khi hoàn tất bài sẽ cập nhật lại cấu trúc thư mục-->
 
 ---
 
 ## 6. Cách chạy website
 
-**Cách 1 – Mở trực tiếp:** tải mã nguồn về và mở file `index.html` bằng trình duyệt.
+### Cách 1 – Mở trực tiếp
 
-**Cách 2 – Dùng local server (khuyến nghị):** phần tải dữ liệu JSON bằng AJAX có thể bị trình duyệt chặn khi mở file trực tiếp.
+Tải mã nguồn dự án về máy, giải nén thư mục và mở file `index.html` bằng trình duyệt.
+
+### Cách 2 – Sử dụng Live Server (khuyến nghị)
+
+**Bước 1:** Clone repository về máy:
 
 ```bash
-# Clone dự án
-git clone https://github.com/<điền-link-repo>.git
-cd BOOKBACK
-
-# Chạy bằng VS Code: cài extension "Live Server" → chuột phải index.html → Open with Live Server
-# Hoặc chạy bằng Python:
-python -m http.server 8000
-# Sau đó truy cập http://localhost:8000
+git clone https://github.com/27a4043350-star/website-BOOKBACK.git
 ```
+
+**Bước 2:** Mở thư mục `website-BOOKBACK` bằng Visual Studio Code.
+
+**Bước 3:** Cài đặt tiện ích Live Server nếu chưa có.
+
+**Bước 4:** Nhấn chuột phải vào file `index.html`, chọn **Open with Live Server** để khởi chạy website.
+
+**Lưu ý:** Nên sử dụng Live Server để hỗ trợ các chức năng tải dữ liệu từ file JSON thông qua AJAX, tránh một số hạn chế khi mở file HTML trực tiếp.
 
 ---
 
 ## 7. Quy trình làm việc nhóm
 
-- Quản lý mã nguồn bằng Git/GitHub; mỗi thành viên làm trên nhánh riêng và merge về nhánh chính sau khi hoàn thành.
-- Thống nhất cấu trúc HTML, tên ID/class giữa các thành viên trước khi tích hợp.
-- Kiểm thử chéo: mỗi thành viên test chức năng của thành viên khác, kết quả ghi trong `docs/`.
+- Phân chia công việc theo từng trang và chức năng dựa trên thế mạnh của các thành viên.
+- Thống nhất định hướng thiết kế, cấu trúc giao diện và cách tổ chức mã nguồn trong quá trình xây dựng.
+- Sử dụng Git và GitHub để quản lý mã nguồn, theo dõi lịch sử cập nhật và minh chứng quá trình thực hiện của từng thành viên.
+- Tích hợp các phần việc sau khi hoàn thành, tiến hành kiểm tra giao diện và chức năng trên website.
+- Thực hiện kiểm thử, ghi nhận lỗi và điều chỉnh nhằm hoàn thiện sản phẩm.
 
 ---
 
 ## 8. Sử dụng AI trong dự án
 
-Thông tin chi tiết về việc sử dụng công cụ AI của từng thành viên được tổng hợp tại [`docs/AI_USAGE.md`](docs/AI_USAGE.md).
+Trong quá trình thực hiện BOOKBACK, nhóm sử dụng một số công cụ AI để hỗ trợ định hướng thiết kế, xây dựng giao diện, giải thích mã nguồn và xử lý lỗi lập trình.
+
+Các công cụ được sử dụng gồm:
+
+- **Grok:** Hỗ trợ định hướng thiết kế và xây dựng cấu trúc dự án, các trang HTML.
+- **ChatGPT:** Hỗ trợ giải thích câu lệnh, chỉnh sửa mã nguồn và xử lý một số lỗi trong quá trình lập trình.
+- **GitHub Copilot:** Hỗ trợ phát hiện, giải thích và điều chỉnh lỗi trong mã nguồn trên Visual Studio Code.
+- **Gemini:** Hỗ trợ giải thích code và tìm hiểu cách xử lý một số chức năng như đồng bộ dữ liệu giỏ hàng và trạng thái đăng nhập.
+
+Các gợi ý từ AI được thành viên kiểm tra, điều chỉnh và vận dụng phù hợp với yêu cầu thực tế của dự án. Chi tiết về việc sử dụng AI của từng thành viên được trình bày trong file [`docs/AI_USAGE.md`](docs/AI_USAGE.md).
 
 ---
 
 ## 9. Thông tin học phần
 
+- **Tên dự án:** BOOKBACK – Website mua bán sách cũ dành cho sinh viên
 - **Môn học:** Thiết kế Web
-- **Lớp:** 261IS19A02
+- **Mã lớp học phần:** 261IS19A02
+- **Nhóm:** 07
+- **Giảng viên:** TS. Ngô Văn Bình
 - **Trường:** Học viện Ngân hàng
-- **Năm thực hiện:** 2026
+- **Năm học:** 2026–2027
 
-© 2026 BOOKBACK – Nhóm Thảo, Sang, Duy Quang, Xuân Quang.
+© 2026 BOOKBACK – Nhóm Thảo, Sang, Duy Quang và Xuân Quang.

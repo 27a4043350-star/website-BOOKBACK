@@ -4,7 +4,7 @@
 
 > Bài tập lớn cuối kỳ – Môn **Thiết kế Web** (mã lớp học phần 261IS19A02) – Học viện Ngân hàng
 
-🔗 **Website:** `https://<điền-link-sau-khi-deploy>`
+🔗 **Website:** `https://27a4043350-star.github.io/website-BOOKBACK/`
 
 📦 **Repository:** `https://github.com/27a4043350-star/website-BOOKBACK`
 
@@ -180,8 +180,7 @@ Các công cụ được sử dụng gồm:
 - **GitHub Copilot:** Hỗ trợ phát hiện, giải thích và điều chỉnh lỗi trong mã nguồn trên Visual Studio Code.
 - **Gemini:** Hỗ trợ giải thích code và tìm hiểu cách xử lý một số chức năng như đồng bộ dữ liệu giỏ hàng và trạng thái đăng nhập.
 
-Các gợi ý từ AI được thành viên kiểm tra, điều chỉnh và vận dụng phù hợp với yêu cầu thực tế của dự án. Chi tiết về việc sử dụng AI của từng thành viên được trình bày trong file [`docs/AI_USAGE.md`](docs/AI_USAGE.md).
-
+Các gợi ý từ AI được thành viên kiểm tra, điều chỉnh và vận dụng phù hợp với yêu cầu thực tế của dự án.
 ---
 
 ## 9. Thông tin học phần
